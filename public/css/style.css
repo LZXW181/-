@@ -428,3 +428,45 @@ footer.site-footer .container { padding-bottom: 0; }
   .footer-grid { grid-template-columns: 1fr; }
   .brand { font-size: 17px; }
 }
+
+/* =========================================================
+   首页入场动画（方案 D，已去掉"光晕呼吸"）
+   技术：原生 IntersectionObserver + CSS，无第三方库
+   ========================================================= */
+
+/* 仅在启用 JS 时隐藏，禁用 JS 则内容正常显示（无闪烁/无隐藏风险） */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease-out, transform .6s ease-out;
+  will-change: opacity, transform;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 模块卡数字徽章弹入（随卡片错峰 delay 同步） */
+.js .module-card[data-reveal].is-visible .num {
+  animation: numPop .5s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+@keyframes numPop {
+  0%   { transform: scale(.4); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 导航吸顶滚动态：加阴影、略微缩高（过渡平滑） */
+.site-header .bar { transition: height .2s ease; }
+.site-header.scrolled {
+  box-shadow: 0 6px 20px rgba(138, 10, 28, .18);
+}
+.site-header.scrolled .bar { height: 54px; }
+
+/* 无障碍：尊重"减少动态效果"偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .js .module-card[data-reveal].is-visible .num { animation: none !important; }
+  html { scroll-behavior: auto; }
+  .site-header .bar { transition: none !important; }
+}
