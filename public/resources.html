@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双版本红色教学资源库</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="announce">资源持续更新中 · <b>AI 数字人 / 真人实拍双版本讲解陆续上线</b></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand"><span class="star">★</span> 红色教育数字平台</div>
+      <nav class="nav">
+        <a href="/index.html">首页</a>
+        <a href="/resources.html" class="active">资源库</a>
+        <a href="/submit.html">作品征集</a>
+        <a href="/exchange.html">作品联展</a>
+        <a href="/cpp.html">C++资源包</a>
+        <a href="/admin.html">审核后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="section-title">双版本红色教学资源库</div>
+    <div class="notice">
+      整合 <b>AI 数字人</b> 与 <b>真人实拍</b> 两类红色讲解视频，覆盖重走长征路、大别山往事、茶文化。视频与图库两大类资源，每张均可生成
+      <b>永久科普二维码</b>，手机扫码即可长效访问，方便合作小学常态化教学使用。
+    </div>
+
+    <!-- 顶部大类切换 -->
+    <div class="tabs big" id="topTabs">
+      <button data-top="video" class="active">视频</button>
+      <button data-top="gallery">图库</button>
+    </div>
+
+    <!-- 视频区 -->
+    <div id="videoSection">
+      <div class="filters" id="catFilters">
+        <button data-cat="" class="active">全部主题</button>
+        <button data-cat="changzheng">重走长征路</button>
+        <button data-cat="dabie">大别山往事</button>
+        <button data-cat="teaculture">茶文化</button>
+      </div>
+      <div class="filters" id="verFilters">
+        <button data-ver="" class="active">全部版本</button>
+        <button data-ver="ai">AI 数字人</button>
+        <button data-ver="real">真人实拍</button>
+      </div>
+      <div class="grid cols-3" id="list"><div class="empty">加载中…</div></div>
+    </div>
+
+    <!-- 图库区 -->
+    <div id="gallerySection" style="display:none;">
+      <div class="filters" id="galFilters">
+        <button data-gcat="" class="active">全部</button>
+        <button data-gcat="changzheng">重走长征路</button>
+        <button data-gcat="dabie">大别山往事</button>
+        <button data-gcat="teaculture">茶文化</button>
+      </div>
+      <div class="gallery-grid" id="galleryList"><div class="empty">加载中…</div></div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="qrModal">
+    <div class="modal">
+      <h3 style="margin-top:0;color:var(--pine);">永久科普二维码</h3>
+      <img id="qrImg" src="" alt="二维码" />
+      <p class="meta" id="qrTitle" style="color:var(--gray-500);font-size:13px;"></p>
+      <a id="qrDownload" class="btn sm" download>下载二维码</a>
+      <div><button class="btn ghost close" onclick="closeQr()">关闭</button></div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="videoModal">
+    <div class="modal video-modal">
+      <h3 id="videoTitle" style="margin:0 0 12px;color:var(--pine);"></h3>
+      <div id="videoBox" class="video-box"></div>
+      <div><button class="btn ghost close" onclick="closeVideo()">关闭</button></div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="imgModal">
+    <div class="modal img-modal">
+      <img id="imgBig" src="" alt="图片预览" />
+      <div class="img-actions">
+        <a id="imgDownload" class="btn sm" download>下载原图</a>
+        <button class="btn ghost close" onclick="closeImg()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="star">★</span> 红色教育数字平台</div>
+        <p class="footer-note">基于暑期三下乡社会实践成果搭建，致力于让红色教育长效化、趣味化、互通化。</p>
+      </div>
+      <div>
+        <h4>平台模块</h4>
+        <a href="/resources.html">红色教学资源库</a>
+        <a href="/submit.html">线上作品征集</a>
+        <a href="/exchange.html">全国作品联展</a>
+        <a href="/cpp.html">C++ 闯关资源包</a>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <a href="/submit.html">我要投稿</a>
+        <a href="/exchange.html">看作品联展</a>
+        <a href="/cpp.html">下载教具</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="/index.html">平台简介</a>
+        <a href="/admin.html">审核后台</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 暑期三下乡社会实践团队 · 红色教育数字平台</div>
+  </footer>
+
+  <script>
+    const CAT = { changzheng: '重走长征路', dabie: '大别山往事', teaculture: '茶文化' };
+    const VER = { ai: 'AI 数字人', real: '真人实拍' };
+    const GALLERY = [
+      // 重走长征路（6 张）
+      { cat: 'changzheng', src: '/gallery/cz1.jpg' },
+      { cat: 'changzheng', src: '/gallery/cz2.jpg' },
+      { cat: 'changzheng', src: '/gallery/cz3.jpg' },
+      { cat: 'changzheng', src: '/gallery/cz4.jpg' },
+      { cat: 'changzheng', src: '/gallery/cz5.jpg' },
+      { cat: 'changzheng', src: '/gallery/cz6.jpg' },
+      // 大别山往事（6 张）
+      { cat: 'dabie', src: '/gallery/db1.jpg' },
+      { cat: 'dabie', src: '/gallery/db2.jpg' },
+      { cat: 'dabie', src: '/gallery/db3.jpg' },
+      { cat: 'dabie', src: '/gallery/db4.jpg' },
+      { cat: 'dabie', src: '/gallery/db5.jpg' },
+      { cat: 'dabie', src: '/gallery/db6.jpg' },
+      // 茶文化（4 张）
+      { cat: 'teaculture', src: '/gallery/te1.jpg' },
+      { cat: 'teaculture', src: '/gallery/te2.jpg' },
+      { cat: 'teaculture', src: '/gallery/te3.jpg' },
+      { cat: 'teaculture', src: '/gallery/te4.jpg' }
+    ];
+
+    let all = [];
+    let cur = { top: 'video', cat: '', ver: '', gcat: '' };
+
+    // ---------- 视频 ----------
+    async function loadVideos() {
+      const q = new URLSearchParams();
+      if (cur.cat) q.set('category', cur.cat);
+      if (cur.ver) q.set('version', cur.ver);
+      const res = await fetch('/api/resources?' + q.toString());
+      const data = await res.json();
+      all = data;
+      const box = document.getElementById('list');
+      if (!data.length) { box.innerHTML = '<div class="empty">暂无资源</div>'; return; }
+      box.innerHTML = data.map(r => `
+        <div class="card">
+          <div class="cover ${r.category}">${r.series ? r.series : CAT[r.category]}</div>
+          <h3 style="font-size:16px;margin:12px 0 4px;color:var(--pine);">${r.title}</h3>
+          <span class="badge">${CAT[r.category]}</span>
+          ${r.version === 'ai' ? '<span class="badge gold">' + VER[r.version] + '</span>' : ''}
+          <p style="font-size:13px;color:var(--gray-500);margin:8px 0;">${r.desc}</p>
+          <div class="row" style="gap:8px;">
+            <button class="btn sm" onclick="play('${r.id}')">查看 / 播放</button>
+            <button class="btn ghost sm" onclick="showQr('${r.id}','${r.title.replace(/'/g,"")}')">科普二维码</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function play(id) {
+      const r = all.find(x => x.id === id);
+      if (!r || !r.videoUrl || r.videoUrl === '#') {
+        alert('该视频暂未上线，敬请期待。');
+        return;
+      }
+      const box = document.getElementById('videoBox');
+      const isFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(r.videoUrl);
+      if (isFile) {
+        box.innerHTML = '<video src="' + r.videoUrl + '" controls autoplay style="width:100%;max-height:62vh;border-radius:8px;background:#000;"></video>';
+      } else {
+        // 外部平台链接（抖音/B站等）无法内嵌播放，引导在新窗口打开（手机端唤起 App）
+        const safe = String(r.videoUrl).replace(/"/g, '%22');
+        box.innerHTML = '<div class="ext-play">' +
+          '<p style="margin:0 0 14px;color:#444;font-size:14px;line-height:1.6;">该视频来自外部平台（抖音），点击下方按钮前往观看；手机端将自动唤起抖音 App 播放。</p>' +
+          '<a class="btn" href="' + safe + '" target="_blank" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:10px 22px;border-radius:8px;font-weight:600;">▶ 前往平台观看</a>' +
+          '<p style="margin:14px 0 0;font-size:12px;color:#999;word-break:break-all;">链接：' + safe + '</p>' +
+          '</div>';
+      }
+      document.getElementById('videoTitle').textContent = r.title;
+      document.getElementById('videoModal').classList.add('show');
+    }
+    function closeVideo() {
+      document.getElementById('videoBox').innerHTML = '';
+      document.getElementById('videoModal').classList.remove('show');
+    }
+
+    // ---------- 图库 ----------
+    function loadGallery() {
+      const box = document.getElementById('galleryList');
+      const items = GALLERY.filter(g => !cur.gcat || g.cat === cur.gcat);
+      if (!items.length) { box.innerHTML = '<div class="empty">该分类暂无图片</div>'; return; }
+      box.innerHTML = items.map(g => `
+        <div class="g-card">
+          <div class="g-thumb" onclick="openImg('${g.src}')">
+            <img src="${g.src}" alt="红色教育图片" loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="g-ph">图片待上传<small>请放置于服务器 /gallery/ 目录</small></div>
+            <a class="g-dl" href="${g.src}" download onclick="event.stopPropagation()">⬇ 下载</a>
+          </div>
+        </div>`).join('');
+    }
+
+    // ---------- 二维码 ----------
+    function showQr(id, title) {
+      const img = document.getElementById('qrImg');
+      img.src = '/api/resources/' + id + '/qrcode?t=' + Date.now();
+      document.getElementById('qrTitle').textContent = title;
+      document.getElementById('qrDownload').href = img.src;
+      document.getElementById('qrModal').classList.add('show');
+    }
+    function closeQr() { document.getElementById('qrModal').classList.remove('show'); }
+
+    // ---------- 图片放大预览 ----------
+    function openImg(src) {
+      document.getElementById('imgBig').src = src;
+      document.getElementById('imgDownload').href = src;
+      document.getElementById('imgModal').classList.add('show');
+    }
+    function closeImg() {
+      document.getElementById('imgModal').classList.remove('show');
+      document.getElementById('imgBig').src = '';
+    }
+    document.getElementById('imgModal').addEventListener('click', e => {
+      if (e.target.id === 'imgModal') closeImg();
+    });
+
+    // ---------- 顶部大类切换 ----------
+    function switchTop(top) {
+      cur.top = top;
+      const isVideo = top === 'video';
+      document.getElementById('videoSection').style.display = isVideo ? '' : 'none';
+      document.getElementById('gallerySection').style.display = isVideo ? 'none' : '';
+      if (isVideo) loadVideos(); else loadGallery();
+    }
+    document.getElementById('topTabs').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      [...e.currentTarget.children].forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      switchTop(e.target.dataset.top);
+    });
+
+    document.getElementById('catFilters').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      [...e.currentTarget.children].forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      cur.cat = e.target.dataset.cat; loadVideos();
+    });
+    document.getElementById('verFilters').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      [...e.currentTarget.children].forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      cur.ver = e.target.dataset.ver; loadVideos();
+    });
+    document.getElementById('galFilters').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      [...e.currentTarget.children].forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      cur.gcat = e.target.dataset.gcat; loadGallery();
+    });
+
+    // ---------- 启动 + 扫码直达 ----------
+    const rid = new URLSearchParams(location.search).get('rid');
+    switchTop('video');
+    if (rid) {
+      loadVideos().then(() => {
+        if (all.find(x => x.id === rid)) play(rid);
+      });
+    }
+  </script>
+</body>
+</html>

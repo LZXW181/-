@@ -1,0 +1,15 @@
+{
+  "name": "red-education-platform",
+  "version": "1.0.0",
+  "description": "暑期三下乡红色教育数字平台（双版本资源库 / 作品征集 / 全国作品联展 / C++资源包）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "lowdb": "^1.0.0",
+    "multer": "^2.2.0",
+    "qrcode": "^1.5.3"
+  }
+}

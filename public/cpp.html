@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ 长征党史闯关资源包</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="announce">C++ 闯关教具免费开放 · <b>程序 + 党史题库 + 课堂教程，一键下载</b></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand"><span class="star">★</span> 红色教育数字平台</div>
+      <nav class="nav">
+        <a href="/index.html">首页</a>
+        <a href="/resources.html">资源库</a>
+        <a href="/submit.html">作品征集</a>
+        <a href="/exchange.html">作品联展</a>
+        <a href="/cpp.html" class="active">C++资源包</a>
+        <a href="/admin.html">审核后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="section-title">C++ 长征党史闯关资源包</div>
+    <div class="notice">
+      免费向合作小学提供 <b>完整程序</b> + <b>配套党史题库</b> + <b>课堂使用教程</b>，作为常态化趣味红色教具。
+      以下资源包将随项目推进持续更新，供课堂常态化使用。
+    </div>
+
+    <div class="grid cols-3" id="list"><div class="empty">加载中…</div></div>
+
+    <div class="card" style="margin-top:24px;">
+      <h3 style="margin-top:0;color:var(--pine);">课堂使用建议</h3>
+      <ol style="margin:0;padding-left:20px;color:var(--ink);font-size:14px;">
+        <li>在 Windows 电脑上解压「小程序」，双击即可运行，无需安装环境。</li>
+        <li>课前用「课堂使用教程」了解闯关规则与党史知识点。</li>
+        <li>组织学生分组闯关，结合「配套党史题库」开展问答互动。</li>
+        <li>鼓励完成闯关后到「全国作品联展」分享学习感悟。</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="star">★</span> 红色教育数字平台</div>
+        <p class="footer-note">基于暑期三下乡社会实践成果搭建，致力于让红色教育长效化、趣味化、互通化。</p>
+      </div>
+      <div>
+        <h4>平台模块</h4>
+        <a href="/resources.html">红色教学资源库</a>
+        <a href="/submit.html">线上作品征集</a>
+        <a href="/exchange.html">全国作品联展</a>
+        <a href="/cpp.html">C++ 闯关资源包</a>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <a href="/submit.html">我要投稿</a>
+        <a href="/exchange.html">看作品联展</a>
+        <a href="/cpp.html">下载教具</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="/index.html">平台简介</a>
+        <a href="/admin.html">审核后台</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 暑期三下乡社会实践团队 · 红色教育数字平台</div>
+  </footer>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/downloads');
+      const data = await res.json();
+      const box = document.getElementById('list');
+      box.innerHTML = data.map(d => `
+        <div class="card module-card">
+          <div class="num download-icon">⬇</div>
+          <h3>${d.name}</h3>
+          <p>${d.desc}</p>
+          <p style="font-size:12px;color:var(--gray-500);margin:0;">大小：${d.size || '—'}</p>
+          <a href="${d.fileUrl}" class="btn" download>下载</a>
+        </div>`).join('');
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Dependencies (reinstall via `npm install`)
+node_modules/
+
+# Runtime data (local lowdb database + user uploads) — not source
+data/
+
+# Media files (served from server locally, kept out of git)
+videos/
+
+# Large archives / installers
+*.zip
+*.msi
+
+# Logs
+logs/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Redundant duplicates (canonical copies already live in downloads/)
+/cpp-classroom-guide.pdf
+/longmarch-question-bank.docx

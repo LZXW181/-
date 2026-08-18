@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>线上红色作品征集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="announce">作品征集长期开放 · <b>欢迎全国各地中小学生投稿红色绘画、作文与诵读视频</b></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand"><span class="star">★</span> 红色教育数字平台</div>
+      <nav class="nav">
+        <a href="/index.html">首页</a>
+        <a href="/resources.html">资源库</a>
+        <a href="/submit.html" class="active">作品征集</a>
+        <a href="/exchange.html">作品联展</a>
+        <a href="/cpp.html">C++资源包</a>
+        <a href="/admin.html">审核后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="section-title">线上红色作品征集通道</div>
+    <div class="notice">长期开放投稿！征集 <b>红色绘画</b>、<b>长征作文</b>、<b>诵读短视频</b> 三类作品，经审核后择优在下方展示，与更多同学分享你的红色感悟。</div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--pine);">我要投稿</h3>
+      <form id="form">
+        <div class="row">
+          <div class="field">
+            <label>作品类型</label>
+            <select id="type" name="type" required>
+              <option value="painting">红色绘画</option>
+              <option value="essay">长征作文</option>
+              <option value="video">诵读短视频</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>作者姓名</label>
+            <input name="author" required placeholder="如：小明" />
+          </div>
+          <div class="field">
+            <label>所在学校</label>
+            <input name="school" placeholder="如：湖北红安某小学" />
+          </div>
+          <div class="field">
+            <label>所在地区（省/市）</label>
+            <input name="region" placeholder="如：湖北·红安" />
+          </div>
+        </div>
+        <div class="field">
+          <label>作品标题</label>
+          <input name="title" required placeholder="给作品起个名字" />
+        </div>
+        <div class="field" id="contentField">
+          <label>作文内容</label>
+          <textarea name="content" placeholder="写下你的长征作文…（绘画 / 短视频可留空）"></textarea>
+        </div>
+        <div class="field" id="fileField" style="display:none;">
+          <label>上传作品文件（绘画图片 / 诵读视频）</label>
+          <input type="file" name="file" accept="image/*,video/*" />
+        </div>
+        <button class="btn" type="submit">提交作品</button>
+        <span id="msg" style="margin-left:12px;color:var(--red);font-weight:600;"></span>
+      </form>
+    </div>
+
+    <div class="section-title" style="margin-top:32px;">优秀作品展示</div>
+    <div class="filters" id="gTabs">
+      <button data-t="painting">红色绘画</button>
+      <button data-t="essay">长征作文</button>
+      <button data-t="video">诵读短视频</button>
+    </div>
+    <div class="grid cols-3" id="gallery"><div class="empty">加载中…</div></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="star">★</span> 红色教育数字平台</div>
+        <p class="footer-note">基于暑期三下乡社会实践成果搭建，致力于让红色教育长效化、趣味化、互通化。</p>
+      </div>
+      <div>
+        <h4>平台模块</h4>
+        <a href="/resources.html">红色教学资源库</a>
+        <a href="/submit.html">线上作品征集</a>
+        <a href="/exchange.html">作品联展</a>
+        <a href="/cpp.html">C++ 闯关资源包</a>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <a href="/submit.html">我要投稿</a>
+        <a href="/exchange.html">看作品联展</a>
+        <a href="/cpp.html">下载教具</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="/index.html">平台简介</a>
+        <a href="/admin.html">审核后台</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 暑期三下乡社会实践团队 · 红色教育数字平台</div>
+  </footer>
+
+  <script>
+    const TYPE = { painting: '红色绘画', essay: '长征作文', video: '诵读短视频' };
+    let curT = 'painting';
+
+    const typeSel = document.getElementById('type');
+    function syncFields() {
+      const t = typeSel.value;
+      document.getElementById('contentField').style.display = t === 'essay' ? '' : 'none';
+      document.getElementById('fileField').style.display = t === 'painting' || t === 'video' ? '' : 'none';
+    }
+    typeSel.addEventListener('change', syncFields);
+    syncFields();
+
+    document.getElementById('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = document.getElementById('msg');
+      msg.textContent = '提交中…';
+      const res = await fetch('/api/submissions', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.ok) {
+        msg.textContent = '投稿成功，等待审核后展示！';
+        e.target.reset(); syncFields();
+      } else {
+        msg.textContent = '提交失败：' + (data.error || '未知错误');
+      }
+    });
+
+    async function loadGallery() {
+      const res = await fetch('/api/submissions?status=approved&type=' + curT);
+      const data = await res.json();
+      const box = document.getElementById('gallery');
+      if (!data.length) { box.innerHTML = '<div class="empty">暂无' + TYPE[curT] + '作品</div>'; return; }
+      box.innerHTML = data.map(s => {
+        let media = '';
+        if (s.type === 'painting' && s.fileUrl) media = `<img src="${s.fileUrl}" style="width:100%;border-radius:10px;max-height:180px;object-fit:cover;">`;
+        else if (s.type === 'video' && s.fileUrl) media = `<video src="${s.fileUrl}" controls style="width:100%;border-radius:10px;max-height:200px;"></video>`;
+        else if (s.type === 'essay') media = `<p style="font-size:13px;color:var(--ink);">${s.content}</p>`;
+        return `<div class="card">
+          <span class="badge">${TYPE[s.type]}</span>
+          ${s.region ? `<span class="region-tag">${s.region}</span>` : ''}
+          <h3 style="font-size:16px;margin:8px 0;color:var(--pine);">${s.title}</h3>
+          ${media}
+          <div class="meta" style="font-size:12px;color:var(--gray-500);margin-top:8px;">${s.author} · ${s.school || '—'}</div>
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('gTabs').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      [...e.currentTarget.children].forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      curT = e.target.dataset.t; loadGallery();
+    });
+    document.querySelector('#gTabs button').classList.add('active');
+    loadGallery();
+  </script>
+</body>
+</html>
