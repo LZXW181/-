@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模块图标预览 · 红色教育数字平台</title>
+<style>
+  :root{
+    --red:#C8102E; --red-dark:#A30C23; --ink:#1E1B18;
+    --cream:#FAF6F3; --line:#E8E0DB; --gold:#FFC400;
+    --muted:#6B5B54;
+    --font:"Titillium Web","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);padding:32px 28px 60px;line-height:1.6}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
+  h1{font-size:22px;margin:0 0 6px;color:var(--red)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 28px;max-width:760px}
+  h2{font-size:17px;margin:34px 0 4px;color:var(--ink)}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-bottom:8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 12px;text-align:center}
+  .badge{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 12px}
+  .big{width:64px;height:64px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;margin:0 auto 12px}
+  .name{font-size:14px;font-weight:700;margin-bottom:2px}
+  .hint{font-size:12px;color:var(--muted)}
+  .ico{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .badge .ico{width:22px;height:22px}
+  .big .ico{width:44px;height:44px}
+  .mockgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:10px}
+  .mcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px}
+  .mcard h3{margin:0;font-size:16px}
+  .mcard p{margin:0;font-size:13px;color:var(--muted)}
+  .mbtn{display:inline-block;align-self:flex-start;margin-top:auto;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:7px 14px;border-radius:8px}
+  .note{background:#FFF3CF;border:1px solid #f0dcb0;border-radius:9px;padding:12px 16px;font-size:13px;margin:26px 0 0}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-projector" viewBox="0 0 24 24">
+    <circle cx="8" cy="5.2" r="2.9"/><circle cx="8" cy="5.2" r="0.9"/>
+    <rect x="3.6" y="9.4" width="11.2" height="8.2" rx="1.6"/>
+    <path d="M14.8 11.4 L18.6 10.2 L18.6 16.8 L14.8 15.6 Z"/>
+    <path d="M19.6 11.6 L22.4 10.2 M19.6 15.4 L22.4 16.8"/>
+    <path d="M5.8 17.6 V19.6 M12.6 17.6 V19.6"/>
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24">
+    <rect x="2.6" y="3.8" width="9.8" height="14.4" rx="1.5"/>
+    <path d="M5 7.8 H10 M5 11.2 H10 M5 14.6 H8"/>
+    <g transform="rotate(15 17.4 12)">
+      <rect x="16.2" y="2.6" width="2.6" height="2.3" rx="0.7"/>
+      <rect x="16.4" y="4.7" width="2.2" height="10.6"/>
+      <path d="M16.4 15.3 L18.6 15.3 L17.5 18.6 Z"/>
+    </g>
+  </symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24">
+    <rect x="3.2" y="3.8" width="17.6" height="15.4" rx="1.8"/>
+    <path d="M6.4 16.4 L10.2 11.2 L13 14.4 L15.8 10.6 L18.6 16.4 Z"/>
+    <circle cx="14.6" cy="7.6" r="1.5"/>
+  </symbol>
+  <symbol id="i-satchel" viewBox="0 0 24 24">
+    <path d="M8.2 9.6 C8.2 5.4 15.8 5.4 15.8 9.6"/>
+    <rect x="4.6" y="9.4" width="14.8" height="10" rx="2.2"/>
+    <path d="M4.6 12.8 H19.4"/>
+    <path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" transform="translate(8.88 12.81) scale(0.26)"/>
+  </symbol>
+  <symbol id="i-album" viewBox="0 0 24 24">
+    <rect x="2.8" y="5.2" width="18.4" height="14" rx="2"/>
+    <path d="M7 5.2 V19.2"/>
+    <rect x="9.4" y="8" width="8.4" height="8.2" rx="1"/>
+    <path d="M10.8 14.6 L12.8 12 L14.4 13.6 L15.8 11.8 L17 14.6 Z"/>
+    <circle cx="14.4" cy="10.2" r="0.9"/>
+    <path d="M15.2 8 L17.8 8 L17.8 10.6 Z"/>
+  </symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24">
+    <g transform="rotate(45 12 12)">
+      <rect x="10.9" y="3.2" width="2.2" height="8.4" rx="1.1"/>
+      <rect x="10.4" y="11.4" width="3.2" height="2.8" rx="0.7"/>
+      <path d="M10.6 14.2 L13.4 14.2 L12.7 18.8 L11.3 18.8 Z"/>
+    </g>
+    <path d="M3.6 20.4 Q6.4 17.6 9.6 17.2"/>
+  </symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24">
+    <path d="M2.6 4.6 H21.4"/>
+    <path d="M6.2 4.6 V7.6"/><rect x="3.6" y="7.6" width="5.2" height="6.4" rx="0.8"/>
+    <path d="M13 4.6 V6.2"/><rect x="10.4" y="6.2" width="5.2" height="8.4" rx="0.8"/>
+    <path d="M19 4.6 V8.4"/><rect x="16.4" y="8.4" width="5" height="5.6" rx="0.8"/>
+  </symbol>
+  <symbol id="i-bugle" viewBox="0 0 24 24">
+    <g transform="rotate(-15 12 12)">
+      <rect x="2.8" y="10.6" width="2.4" height="2.8" rx="0.6"/>
+      <rect x="5.2" y="11" width="7.2" height="2"/>
+      <path d="M12.4 9.4 L18 6.6 L18 17.4 L12.4 14.6 Z"/>
+    </g>
+    <path d="M20.6 8.4 A6 6 0 0 1 20.6 15.6"/>
+    <path d="M22.8 6.6 A9 9 0 0 1 22.8 17.4"/>
+  </symbol>
+</svg>
+
+<h1>四大模块图标 · 候选预览</h1>
+<p class="lead">左侧金色圆标是图标在首页的<strong>真实尺寸（38px 圆标 / 22px 图形）</strong>，右侧放大到 44px 便于看清细节。请逐组比对后告诉我采用哪一组，或指定「资源库用 A 的放映机、联展用 B 的展览墙」这类混搭方案。</p>
+
+<h2>候选 A · 物件叙事</h2>
+<p class="sub">老物件质感强，与银杏叶、邮票风格统一</p>
+<div class="grid">
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-projector"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-projector"/></svg></div>
+    <div class="name">老式放映机</div><div class="hint">资源库</div>
+  </div>
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-pencil"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-pencil"/></svg></div>
+    <div class="name">铅笔 + 稿纸</div><div class="hint">作品征集</div>
+  </div>
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-frame"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-frame"/></svg></div>
+    <div class="name">画框</div><div class="hint">作品联展</div>
+  </div>
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-satchel"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-satchel"/></svg></div>
+    <div class="name">红军挎包</div><div class="hint">闯关游戏</div>
+  </div>
+</div>
+
+<h2>候选 B · 场景叙事</h2>
+<p class="sub">画面感更强，识别度更高</p>
+<div class="grid">
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-album"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-album"/></svg></div>
+    <div class="name">老相册</div><div class="hint">资源库</div>
+  </div>
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-brush"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-brush"/></svg></div>
+    <div class="name">少年画笔</div><div class="hint">作品征集</div>
+  </div>
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-wall"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-wall"/></svg></div>
+    <div class="name">展览墙</div><div class="hint">作品联展</div>
+  </div>
+  <div class="card">
+    <div class="badge"><svg class="ico"><use href="#i-bugle"/></svg></div>
+    <div class="big"><svg class="ico"><use href="#i-bugle"/></svg></div>
+    <div class="name">冲锋号</div><div class="hint">闯关游戏</div>
+  </div>
+</div>
+
+<h2>首页真实语境模拟 · 候选 A</h2>
+<p class="sub">照搬到首页模块卡片后的实际观感</p>
+<div class="mockgrid">
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-projector"/></svg></div><h3>双版本红色教学资源库</h3><p>AI 数字人 + 真人实拍两类讲解视频，覆盖重走长征路、大别山往事、茶文化。</p><span class="mbtn">进入资源库</span></div>
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-pencil"/></svg></div><h3>线上红色作品征集通道</h3><p>长期开放投稿，征集红色绘画、长征作文、诵读短视频。</p><span class="mbtn">去投稿 / 看展示</span></div>
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-frame"/></svg></div><h3>全国红色作品联展</h3><p>来自全国各地中小学生的红色作品在此汇聚展出，可点赞、可精选留言。</p><span class="mbtn">进入联展</span></div>
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-satchel"/></svg></div><h3>C++ 长征党史闯关资源包</h3><p>免费向合作小学提供完整程序、配套党史题库与课堂使用教程。</p><span class="mbtn">获取资源包</span></div>
+</div>
+
+<h2>首页真实语境模拟 · 候选 B</h2>
+<p class="sub">照搬到首页模块卡片后的实际观感</p>
+<div class="mockgrid">
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-album"/></svg></div><h3>双版本红色教学资源库</h3><p>AI 数字人 + 真人实拍两类讲解视频，覆盖重走长征路、大别山往事、茶文化。</p><span class="mbtn">进入资源库</span></div>
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-brush"/></svg></div><h3>线上红色作品征集通道</h3><p>长期开放投稿，征集红色绘画、长征作文、诵读短视频。</p><span class="mbtn">去投稿 / 看展示</span></div>
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-wall"/></svg></div><h3>全国红色作品联展</h3><p>来自全国各地中小学生的红色作品在此汇聚展出，可点赞、可精选留言。</p><span class="mbtn">进入联展</span></div>
+  <div class="mcard"><div class="badge" style="margin:0"><svg class="ico"><use href="#i-bugle"/></svg></div><h3>C++ 长征党史闯关资源包</h3><p>免费向合作小学提供完整程序、配套党史题库与课堂使用教程。</p><span class="mbtn">获取资源包</span></div>
+</div>
+
+<div class="note">
+  <strong>技术说明</strong>：全部为内联 SVG，1.8px 描边、圆角端点，无第三方图标库。缩到 22px 时仍能保持轮廓清晰——这也是我刻意避开复杂写实的理由。若某个图标在 38px 圆标里显得拥挤，我可以单独为它减少细节。
+</div>
+
+</body>
+</html>
