@@ -13,6 +13,7 @@
   --pine:       #8A0A1C;   /* resources.html 内联样式沿用，指向深红墨色 */
   --cream:      #FAF6F3;   /* 页面奶油白底 */
   --cream-dark: #F5EFEA;   /* 略深奶油（公告/悬停） */
+  --footer-bg:  #FBF6EE;   /* 页脚暖底色，与大别山山脊咬合 */
 
   --white:      #FFFFFF;
   --ink:        #1E1B18;
@@ -394,11 +395,15 @@ a { color: var(--ink); text-decoration: none; }
 .cta p { color: var(--gray-500); max-width: 640px; margin: 0 auto var(--s-5); }
 .cta .btn.gold { background: var(--red); color: #fff; }
 
-/* ---------- Footer (white bg, black text, black divider) ---------- */
+/* ---------- Footer (warm bg, ridge backdrop) ---------- */
 footer.site-footer {
-  background: var(--white); color: var(--ink);
+  background: var(--footer-bg); color: var(--ink);
   padding: 0; margin-top: var(--s-7);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
+  background-image: url('/img/ridge.svg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 150px;
 }
 footer.site-footer .container { padding-bottom: 0; }
 .footer-grid {
@@ -413,7 +418,7 @@ footer.site-footer .container { padding-bottom: 0; }
 .footer-note { color: var(--gray-500); font-size: 13px; margin-top: var(--s-3); }
 .footer-bottom {
   max-width: var(--maxw); margin: 0 auto; padding: var(--s-4) var(--gutter) var(--s-5);
-  border-top: 1px solid var(--ink); font-size: 13px; color: var(--gray-500);
+  border-top: 1px solid var(--line); font-size: 13px; color: var(--gray-500);
 }
 
 /* ---------- Responsive ---------- */
