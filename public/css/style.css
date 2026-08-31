@@ -403,7 +403,7 @@ footer.site-footer {
   background-image: url('/img/ridge.svg');
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: 100% 150px;
+  background-size: 100% 100%;
 }
 footer.site-footer .container { padding-bottom: 0; }
 .footer-grid {
