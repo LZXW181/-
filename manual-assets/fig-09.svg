@@ -1,0 +1,39 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="230" width="820"></rect>
+<text fill="#00414A" font-size="12" font-weight="700" text-anchor="middle" x="410" y="24">作品从投稿到展出的完整链路（含两处审核闸门）</text>
+<g>
+<rect fill="#fff" height="60" rx="8" stroke="#00414A" stroke-width="1.5" width="132" x="24" y="52"></rect>
+<text fill="#00414A" font-size="10.5" font-weight="700" text-anchor="middle" x="90" y="74">① 学生投稿</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="90" y="91">submit.html 填表</text>
+<text fill="#8b95a1" font-size="8.8" text-anchor="middle" x="90" y="105">status = pending</text>
+<path d="M160 82 L 194 82" marker-end="url(#q)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#FDEEF0" height="60" rx="8" stroke="#C8102E" stroke-width="1.5" width="132" x="200" y="52"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="700" text-anchor="middle" x="266" y="74">② 存入待审</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="266" y="91">db.json submissions</text>
+<text fill="#8b95a1" font-size="8.8" text-anchor="middle" x="266" y="105">公开端查不到</text>
+<path d="M336 82 L 370 82" marker-end="url(#q)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#FFF6E0" height="60" rx="8" stroke="#B8901F" stroke-width="1.5" width="132" x="376" y="52"></rect>
+<text fill="#8A6100" font-size="10.5" font-weight="700" text-anchor="middle" x="442" y="74">③ 管理员审核</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="442" y="91">admin.html（需登录）</text>
+<text fill="#8b95a1" font-size="8.8" text-anchor="middle" x="442" y="105">通过 / 拒绝</text>
+<path d="M512 82 L 546 82" marker-end="url(#q)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#EAF6EF" height="60" rx="8" stroke="#1F7A4D" stroke-width="1.5" width="132" x="552" y="52"></rect>
+<text fill="#1F7A4D" font-size="10.5" font-weight="700" text-anchor="middle" x="618" y="74">④ 公开展出</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="618" y="91">exchange.html</text>
+<text fill="#8b95a1" font-size="8.8" text-anchor="middle" x="618" y="105">status = approved</text>
+<path d="M688 82 L 722 82" marker-end="url(#q)" stroke="#8b95a1" stroke-width="1.6"></path>
+<text fill="#00414A" font-size="10" font-weight="700" text-anchor="middle" x="762" y="79">点赞</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="762" y="94">+ 留言</text>
+</g>
+<!-- 留言闸门 -->
+<rect fill="#fff" height="60" rx="8" stroke="#C8102E" stroke-dasharray="5 3" stroke-width="1.4" width="308" x="376" y="132"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="700" text-anchor="middle" x="530" y="152">第二道闸门：留言精选</text>
+<text fill="#5c6773" font-size="9.2" text-anchor="middle" x="530" y="170">学生留言 featured=false（不公开）→ 管理员精选 featured=true → 才出现在作品下方</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="530" y="184">面向未成年人的内容安全设计，宁可多一道人工，也不要自动上墙</text>
+<!-- 左侧提示 -->
+<rect fill="#FBF3DE" height="60" rx="8" stroke="#f0dcb0" width="330" x="24" y="132"></rect>
+<text fill="#8A6100" font-size="10.3" font-weight="700" text-anchor="middle" x="189" y="152">为什么要两道闸门？</text>
+<text fill="#5c6773" font-size="9.2" x="40" y="170">投稿可能是随手乱填，留言可能包含个人信息或不当言论。</text>
+<text fill="#5c6773" font-size="9.2" x="40" y="184">平台面向小学生，<b>内容安全优先于"实时性"</b>。</text>
+<defs><marker id="q" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#8b95a1"></path></marker></defs>
+</svg>

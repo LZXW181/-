@@ -1,0 +1,47 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="300" width="820"></rect>
+<text fill="#00414A" font-size="12" font-weight="700" text-anchor="middle" x="410" y="24">三种编译配置在"别人电脑"上的表现</text>
+<!-- Debug -->
+<rect fill="#fff" height="230" rx="9" stroke="#C8102E" stroke-width="1.8" width="240" x="24" y="44"></rect>
+<rect fill="#C8102E" height="26" rx="9" width="240" x="24" y="44"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="144" y="62">Debug（默认，别用）</text>
+<rect fill="#FDEEF0" height="30" rx="6" stroke="#f3c7cd" width="208" x="40" y="86"></rect>
+<text fill="#9E0C24" font-size="9.6" text-anchor="middle" x="144" y="106">长征党史闯关.exe</text>
+<path d="M144 120 L 144 140" marker-end="url(#d1)" stroke="#8b95a1" stroke-width="1.5"></path>
+<rect fill="#F7F8FA" height="30" rx="6" stroke="#e4e8ec" width="208" x="40" y="144"></rect>
+<text fill="#5c6773" font-size="9.4" text-anchor="middle" x="144" y="164">需要 MSVCP140D.dll（带 D）</text>
+<text fill="#C8102E" font-size="9.6" text-anchor="middle" x="144" y="196">❌ 普通电脑上不存在</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="144" y="214">→ 弹窗"找不到 DLL"打不开</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="144" y="240">体积大、未优化、含调试符号</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="144" y="256">内存被填成特殊模式，行为不同</text>
+<!-- Release /MD -->
+<rect fill="#fff" height="230" rx="9" stroke="#B8901F" stroke-width="1.8" width="240" x="290" y="44"></rect>
+<rect fill="#B8901F" height="26" rx="9" width="240" x="290" y="44"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="410" y="62">Release + /MD（可用）</text>
+<rect fill="#FBF3DE" height="30" rx="6" stroke="#f0dcb0" width="208" x="306" y="86"></rect>
+<text fill="#8A6100" font-size="9.6" text-anchor="middle" x="410" y="106">长征党史闯关.exe</text>
+<path d="M410 120 L 410 140" marker-end="url(#d1)" stroke="#8b95a1" stroke-width="1.5"></path>
+<rect fill="#F7F8FA" height="30" rx="6" stroke="#e4e8ec" width="208" x="306" y="144"></rect>
+<text fill="#5c6773" font-size="9.4" text-anchor="middle" x="410" y="164">需要 MSVCP140.dll（无 D）</text>
+<text fill="#8A6100" font-size="9.6" text-anchor="middle" x="410" y="196">⚠ 大多数电脑已有</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="410" y="214">（VC++ 可再发行组件）</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="410" y="240">个别纯净系统仍需先装运行库</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="410" y="256">否则双击无反应</text>
+<!-- Release /MT -->
+<rect fill="#fff" height="230" rx="9" stroke="#1F7A4D" stroke-width="1.8" width="240" x="556" y="44"></rect>
+<rect fill="#1F7A4D" height="26" rx="9" width="240" x="556" y="44"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="676" y="62">Release + /MT（推荐）</text>
+<rect fill="#EAF6EF" height="30" rx="6" stroke="#bfe3cd" width="208" x="572" y="86"></rect>
+<text fill="#1F7A4D" font-size="9.6" text-anchor="middle" x="676" y="106">长征党史闯关.exe（自包含）</text>
+<path d="M676 120 L 676 140" marker-end="url(#d2)" stroke="#1F7A4D" stroke-width="2"></path>
+<rect fill="#EAF6EF" height="30" rx="6" stroke="#bfe3cd" width="208" x="572" y="144"></rect>
+<text fill="#1F7A4D" font-size="9.4" text-anchor="middle" x="676" y="164">不需要任何外部 DLL</text>
+<text fill="#1F7A4D" font-size="9.6" text-anchor="middle" x="676" y="196">✅ 拷到哪都能跑</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="676" y="214">运行库已编译进 exe 内部</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="676" y="240">代价：体积略增（可忽略）</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="676" y="256">最适合分发到学校机房</text>
+<defs>
+<marker id="d1" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#8b95a1"></path></marker>
+<marker id="d2" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#1F7A4D"></path></marker>
+</defs>
+</svg>

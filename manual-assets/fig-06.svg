@@ -1,0 +1,31 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 250" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="250" width="820"></rect>
+<text fill="#00414A" font-size="12" font-weight="700" text-anchor="middle" x="410" y="24">Token 登录与鉴权流程</text>
+<!-- 步骤 -->
+<g>
+<rect fill="#fff" height="56" rx="8" stroke="#C8102E" stroke-width="1.5" width="150" x="26" y="44"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="700" text-anchor="middle" x="101" y="66">① 输入密码</text>
+<text fill="#5c6773" font-size="9.2" text-anchor="middle" x="101" y="84">POST /api/admin/login</text>
+<path d="M182 72 L 222 72" marker-end="url(#mm)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#fff" height="56" rx="8" stroke="#C8102E" stroke-width="1.5" width="158" x="228" y="44"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="700" text-anchor="middle" x="307" y="66">② 服务端校验</text>
+<text fill="#5c6773" font-size="9.2" text-anchor="middle" x="307" y="84">密码不对 → 401 拒绝</text>
+<path d="M392 72 L 432 72" marker-end="url(#mm)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#EAF6EF" height="56" rx="8" stroke="#1F7A4D" stroke-width="1.5" width="158" x="438" y="44"></rect>
+<text fill="#1F7A4D" font-size="10.5" font-weight="700" text-anchor="middle" x="517" y="66">③ 生成 token</text>
+<text fill="#5c6773" font-size="9.2" text-anchor="middle" x="517" y="84">随机 24 字节 hex，存内存</text>
+<path d="M602 72 L 642 72" marker-end="url(#mm)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#FBF3DE" height="56" rx="8" stroke="#B8901F" stroke-width="1.5" width="146" x="648" y="44"></rect>
+<text fill="#8A6100" font-size="10.5" font-weight="700" text-anchor="middle" x="721" y="66">④ 返回给前端</text>
+<text fill="#5c6773" font-size="9.2" text-anchor="middle" x="721" y="84">存 localStorage</text>
+</g>
+<!-- 后续 -->
+<rect fill="#fff" height="52" rx="8" stroke="#e4e8ec" width="768" x="26" y="126"></rect>
+<text fill="#00414A" font-size="10.5" font-weight="700" x="44" y="147">⑤ 之后每次调用审核接口</text>
+<text fill="#5c6773" font-size="9.6" x="44" y="166">浏览器在请求头带上  Authorization: Bearer &lt;token&gt;  →  服务端 requireAdmin 中间件校验 token 是否在 adminSessions 里  →  在就放行，不在返回 401</text>
+<!-- 注意 -->
+<rect fill="#FDEEF0" height="44" rx="8" stroke="#f3c7cd" width="768" x="26" y="192"></rect>
+<text fill="#9E0C24" font-size="10.2" font-weight="700" x="44" y="211">安全性说明</text>
+<text fill="#5c6773" font-size="9.5" x="44" y="228">token 存在服务端内存：服务重启后所有登录态失效（需重新登录，可接受）；HTTP 下 token 是明文传输，公网使用务必上 HTTPS（见 10.1）。</text>
+<defs><marker id="mm" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#8b95a1"></path></marker></defs>
+</svg>

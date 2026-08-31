@@ -354,14 +354,14 @@ Get-Service RedPlatform
 
 #### 1. HTTP 与 HTTPS 的核心区别
 
-| 维度 | HTTP | HTTPS |
-| --- | --- | --- |
-| 全称 | HyperText Transfer Protocol（超文本传输协议） | HTTP over TLS/SSL（加密的 HTTP） |
-| 端口 | 默认 **80**（本项目即 80） | 默认 **443** |
-| 传输内容 | **明文**：URL、请求头、请求体（含密码、token）原样在网络上跑 | **加密**：在 HTTP 与 TCP 之间加一层 TLS，内容被加密成乱码 |
-| 服务器身份 | 无验证，谁都能冒充你的服务器 | 靠 **SSL 证书**验证服务器是真身，防钓鱼/伪造 |
-| 浏览器提示 | 地址栏显示"不安全"或灰色 | 地址栏显示小锁图标 |
-| 安全性 | 低 | 高 |
+| 维度    | HTTP                                 | HTTPS                                  |
+| ----- | ------------------------------------ | -------------------------------------- |
+| 全称    | HyperText Transfer Protocol（超文本传输协议） | HTTP over TLS/SSL（加密的 HTTP）            |
+| 端口    | 默认 **80**（本项目即 80）                   | 默认 **443**                             |
+| 传输内容  | **明文**：URL、请求头、请求体（含密码、token）原样在网络上跑 | **加密**：在 HTTP 与 TCP 之间加一层 TLS，内容被加密成乱码 |
+| 服务器身份 | 无验证，谁都能冒充你的服务器                       | 靠 **SSL 证书**验证服务器是真身，防钓鱼/伪造            |
+| 浏览器提示 | 地址栏显示"不安全"或灰色                        | 地址栏显示小锁图标                              |
+| 安全性   | 低                                    | 高                                      |
 
 一句话：**HTTPS = HTTP + 加密层（TLS）+ 服务器证书**。没有这层加密，网上跑的数据就是"明信片"，谁经手谁都看得见。
 
@@ -493,6 +493,7 @@ nssm start RedPlatform
 #### 2. 封装目标产物
 
 一个 `cpp-longmarch-win.zip`，内含：
+
 - `长征党史闯关.exe`（编译产物，双击即玩）
 - `三下乡.cpp`（源码，便于老师二次编译/查阅）
 - `使用说明.txt`（3 关说明、积分勋章规则、关闭窗口退出）
@@ -502,6 +503,7 @@ nssm start RedPlatform
 #### 3. 编译路线（两条，待用户选）
 
 **路线 A — 在本助手环境用 VS2022 + EasyX 编译（全自动）**
+
 - 已探测确认：本机装有 **Visual Studio 2022 Community**，且其 `VC\Auxiliary\VS\include\graphics.h` 存在 → **EasyX 已随 VS 就绪**；缺 g++/gcc，但有 MSVC 工具链（`cl.exe`，需先加载 VS 环境）。
 - 草稿命令（执行时按实际 lib 名微调）：
   ```bat
@@ -515,6 +517,7 @@ nssm start RedPlatform
   - ⚠️ **显示无法在此环境验证**：本环境无图形桌面，编译出的 exe 我只能确认"是有效 Windows 程序、能启动、不秒退"，**中文画面是否正常需你在 Windows 上最终确认**。
 
 **路线 B — 用户本地编译好，把 .exe 发我（最稳，推荐）**
+
 - 你那边本就能跑这个程序（"C++ 资源包已拥有"），直接在你常用的 IDE（VS / Dev-C++ + EasyX）里 **Release / x64** 编译，去项目输出目录找到 `.exe` 发我即可。
 - 优点：完全绕开编码/显示意外，拿到的是你已验证能正常显示中文的成品。
 - 我收到后只做：放源码+exe+说明进 zip → 规则命名 → 部署。
@@ -544,12 +547,14 @@ nssm start RedPlatform
 #### 7. 下载链路说明（平台如何把 exe 递给用户）+ 用户运行环境要求
 
 **下载链路（已对照代码确认）**
+
 - 后端：`server.js:86` `app.use('/downloads', express.static(downloadsDir))` 把 `downloads/` 目录开放为静态文件下载；`cpp-longmarch-win.zip` 对应 URL 即 `http://47.98.62.190/downloads/cpp-longmarch-win.zip`，浏览器访问即触发下载（无需额外接口）。
 - 前端：`cpp.html` 加载时 `fetch('/api/downloads')` 取清单；`server.js:195` 的 `/api/downloads` 返回 `downloads` 数组（含 d1 的 `fileUrl: '/downloads/cpp-longmarch-win.zip'`）；页面渲染出“长征党史闯关小程序（Windows版）”卡片 + “下载”按钮（`<a href="…zip" download>下载</a>`，cpp.html:88）。
 - 用户流程：打开 `cpp.html` → 点“下载” → 浏览器保存 zip → **在本机解压** → **双击 exe** → 游戏在用户本地 Windows 运行。
 - 关键认知：该游戏是 Windows 桌面程序（EasyX），**不能在浏览器里跑、不能在服务器上跑**；服务器只负责“分发文件”（类网盘角色），运行发生在用户自己的电脑上。
 
 **用户端运行环境要求（明确结论）**
+
 - ✅ **不需要任何编译环境 / 开发工具**：用户拿到的是已编译的 exe，双击即用，不必装 VS、Dev-C++、gcc 等；也不需要配置任何编译环境。
 - ✅ **必须是 Windows**（Win7/10/11，以 64 位为主）：EasyX + `windows.h` 决定只能跑 Windows，macOS / Linux 无法运行。
 - ⚠️ **VC++ 运行库**：若编译为 Release 动态链接（编译器默认），部分老机器可能缺 Visual C++ 2015-2022 运行库，导致双击无反应；`使用说明.txt` 会写明“若打不开请安装 VC++ 运行库”，并在 zip 中附提示。若编译时加 `/MT` 静态链接则可免此依赖（路线 A 已规划 `/MT`；路线 B 建议你在 IDE 中设为“静态链接运行库 MT”更佳）。
@@ -567,13 +572,15 @@ nssm start RedPlatform
 ### 步骤 12 — 配套资源接入：党史题库 docx + 课堂教程 PDF（2026-08-16）
 
 #### 1. 配套党史题库（用户提供真实文件）
+
 - 用户提供 `red-platform\longmarch-question-bank.docx`（根目录），即平台「配套党史题库」真实内容。
-- 内容核对（tencent-local-office-edit 读取）：分**题库一（初级）/ 题库二（中级）/ 题库三（高级）**三套卷，覆盖花山寨、何家冲、大别山精神、红绿融合文化；含单选 + 简答，**每题附加粗答案/参考答案**，格式规范，已满足素材清单对题库的要求。
+- 内容核对（tencent-local-office-edit 读取）：分**题库一（初级）/ 题库二（中级）/ 题库三（高级）**&#x4E09;套卷，覆盖花山寨、何家冲、大别山精神、红绿融合文化；含单选 + 简答，**每题附加粗答案/参考答案**，格式规范，已满足素材清单对题库的要求。
 - 修改动作：用 tencent-local-office-edit 在文档开头插入封面标题「长征·大别山红色党史题库（配套《长征党史闯关》程序）」+ 配套说明段；**另存至 `downloads/longmarch-question-bank.docx`（17KB）覆盖占位**，使 cpp.html 的「配套党史题库」下载项生效。
 - 同步 `server.js` `downloads[1].size` 由占位 `320 KB` 修正为 `17 KB`。
 - 题库为静态文件，上传/覆盖 `downloads/` 后**无需重启服务**。
 
 #### 2. 课堂使用教程 PDF（助手生成，待用户审核后填充）
+
 - 用户要求：自己写一份课堂教程 PDF 给他看，确认后再填充到平台。
 - 生成方式：Python `fpdf2`（managed venv）+ 系统黑体 `C:/Windows/Fonts/simhei.ttf`（解决中文嵌入）；脚本 `D:\MiMo\Code\WorkWeb\gen_tutorial.py`。
 - 产物：`red-platform\cpp-classroom-guide.pdf`（60KB），含七章：教程目标 / 适用对象与课时 / 环境与准备 / 游戏玩法速览 / 课堂组织建议 / 常见问题 FAQ / 延伸活动。
@@ -585,6 +592,7 @@ nssm start RedPlatform
 **问题**：初版 `cpp-classroom-guide.pdf` 列表项直接把 `-  ` 拼在文本里交给 `multi_cell`，导致长条换行时项目符号与内容一起断开，第二行顶到左边界；中文+数字/ASCII 交界处断行 awkward，出现“C++ 单独留行末”“句号孤行”等不对齐现象。
 
 **修复内容（`gen_tutorial.py`）**：
+
 1. **真正的悬挂缩进**：先 `cell` 输出 `-`，再用 `set_x` 把正文固定在缩进位置（24mm），`multi_cell` 宽度固定为 `168mm`；换行后文本仍从缩进位置开始，不再回退到左边界。
 2. **统一正文区域**：页眉、页脚、正文、分隔线全部基于常量 `TEXT_X=18`、`TEXT_W=174` 计算，保证标题线与正文左右严格对齐。
 3. **封面位置与行距**：标题字号加大到 24pt、行高 15mm、起始 y=70mm，视觉更居中；正文行高 `LINE=6.8`、列表项间距 `1.2`，阅读更舒展。
@@ -618,6 +626,7 @@ nssm start RedPlatform
 **背景**：用户选定“模块一·6 条视频”为下一部分。核对 `server.js` 的 `resources`（r1–r6）发现每条仅有占位 `videoUrl: '#'`，标题/分类/版本（AI数字人/真人实拍）/简介框架已搭好；前端 `resources.html` 的 `play()` 原为 `alert` 占位，不会真播放。
 
 **改造内容**：
+
 1. `resources.html`：新增 `#videoModal`（独立弹窗，含 `#videoTitle`/`#videoBox`）；`load()` 将数据存入全局 `all`；`play(id)` 改为：从 `all` 取该条，若 `videoUrl` 为 `'#'` 提示“暂未上线”，否则按 URL 自动选择播放方式——`.mp4/.webm/.ogg` 直链用 `<video controls autoplay>`，其余（腾讯视频/B站等嵌入页）用 `<iframe allowfullscreen>`；`closeVideo()` 清空 `videoBox` 以停止播放。
 2. `style.css`：新增 `.video-modal`（max-width 760px、左对齐）与 `.video-box`（黑底圆角容器），复用 `.modal`/`.modal-mask.show` 基础样式。
 
@@ -628,11 +637,13 @@ nssm start RedPlatform
 ### 步骤 14 — 资源库布局改版：红绿茶文化→茶文化(单条)、视频/图库双大类、图片网格、二维码手机可扫（2026-08-16）
 
 **用户需求**：
+
 1. 界面「红绿茶文化」字样改为「茶文化」，且茶文化只保留 1 条视频（原 r5+r6 两条合并为 1 条）。
 2. 分类栏改为「视频」「图库」两大顶级类，向下再分子类；图库需展示 6–10 张图片、自上而下整齐排列。
 3. 视频来源两种：跳转外链 + 上传服务器，混合使用；并问「用户能否扫码在手机上查看视频与资源」。
 
 **改动清单**：
+
 - `server.js`：
   - `resources` 默认数据删除原 r6（茶乡红色故事），r5 改为单条茶文化：`{id:'r5',title:'茶文化：一片茶叶里的红色记忆',category:'teaculture',version:'real',videoUrl:'#',desc:'…'}` → 视频总数由 6 变 5。
   - 新增静态目录 `videos/`（服务器托管视频）与 `gallery/`（图库图片）；`app.use('/videos',…)`、`app.use('/gallery',…)`。
@@ -646,12 +657,14 @@ nssm start RedPlatform
 - 同步：`red-platform-public/public/resources.html` 与 `style.css` 已复制最新版（用户引用该目录）。
 
 **验证（本地起服务 3211，删除旧 db.json 让默认数据生效）**：
+
 - `GET /resources.html` → 200；关键元素 `topTabs`/`gallerySection`/`galleryList` 均存在(=3)。
 - `GET /api/resources` → 5 条；`?category=teaculture` → 1 条（标题「茶文化：一片茶叶里的红色记忆」）；`?category=dabie` → 2 条。
 - 二维码接口（`Host: 47.98.62.190` 模拟手机访问）→ 200、`image/png`、size 2146B；编码链接应为 `http://47.98.62.190/resources.html?rid=r1`（域名随访问地址自适应，非写死 localhost）。
 - `/gallery/cz1.jpg` → 404（目录空，预期；放入图片后正常）。
 
 **⚠️ 部署到服务器的关键注意（易漏）**：
+
 1. 本改动了 `server.js` → **必须重启服务**：`Restart-Service RedPlatform -Force`。
 2. **必须删除服务器 `C:\red-platform\data\db.json` 再重启**：lowdb 的 `defaults()` 不会覆盖已有数组，若不删，线上仍是 6 条视频、茶文化 2 条。删除后重启即应用新的 5 条/茶文化单条（代价：demo 投稿/帖子也被重置，目前均为示例数据，可接受）。
 3. 前端 `resources.html`/`style.css` 走静态更新：用 `red-platform-public.zip` 解压覆盖 `C:\red-platform\public\`（或 `update-public.ps1`）。
@@ -665,6 +678,7 @@ nssm start RedPlatform
 ## 步骤 15 — 资源库主题整改（长征→重走长征路 / 大别山→大别山往事）【2026-08-16】
 
 **用户要求**：
+
 1. 主题「长征」→ **重走长征路**，该系列版本全部为 AI 数字人，共 **4 个视频**；四个渐变封面图统一显示文字「重走红二十五军长征路」。四期标题与简介：
    - 第一期：花山寨定策 ／ 由 AI 数字人讲述北上开辟新的革命根据地，适合小学课堂科普。
    - 第二期：红二十五军正式出征 ／ 由 AI 数字人讲述"从古银杏树下走出的长征路"。
@@ -674,6 +688,7 @@ nssm start RedPlatform
 3. 注意对应的分类修正（CAT 映射、筛选标签、说明文案、首页文案同步）。
 
 **改动**：
+
 - `server.js`：`resources` 默认值重做——`changzheng` 4 条(全 ai，带 `series:'重走红二十五军长征路'`)、`dabie` 6 条(全 ai)、`teaculture` 1 条(real，保留)。共 11 条。
 - `public/resources.html`：
   - `CAT` 映射：`changzheng:'重走长征路'`、`dabie:'大别山往事'`、`teaculture:'茶文化'`。
@@ -685,12 +700,14 @@ nssm start RedPlatform
 - 同步：`red-platform-public/public/{resources.html,index.html}` 已复制最新版。
 
 **验证（本地 4321，删除 db.json 重启）**：
+
 - `GET /api/resources` → 11 条；`?category=changzheng` → 4 条且全 ai、series 均=重走红二十五军长征路；`?category=dabie` → 6 条且全 ai。
 - `resources.html`/`index.html` → 200；二维码接口 r1 → 200 image/png。
 
 **⚠️ 部署（同步骤14 注意1/2/3）**：改了 `server.js` → 重启 + **删服务器 `C:/red-platform/data/db.json` 再重启**（否则 lowdb 不覆盖旧数组，线上仍是旧分类/旧条数）；前端走 `red-platform-public.zip` 覆盖 `public/`。
 
 **待确认/待补**：
+
 - 大别山往事 6 个视频的**真实标题与简介**（当前为草稿，用户发来即替换 server.js 对应 r5–r10）。
 - 图库 `gallery/` 图片当前为预览占位（cz1-3/db1-3/te1-2），且 cz 系列原对应"湘江/遵义/雪山"（中央红军长征），与新主题"红二十五军长征路"史实不符，建议后续按新主题替换图库图片与 `GALLERY` 数组文案。
 
@@ -701,6 +718,7 @@ nssm start RedPlatform
 > 背景：服务器已初次部署并常驻（RedPlatform 服务，步骤 7/8/9 已完成），但步骤 11–15 的本地改动（C++ 资源包、图库、主题整改 11 条视频、二维码域名修复、videos/gallery 静态目录）尚未推上服务器。用户要求"重启部署任务"，并把详细流程给出。大别山往事 6 个真实标题用户暂未提供，按草稿占位先部署。
 
 **本地准备（助手已完成）**：
+
 - 校验 `server.js` 依赖仅为 express/lowdb/multer/qrcode + 内置 path/fs/crypto，服务器 node_modules 已具备，无需重装。
 - 制作**全量更新包** `D:\MiMo\Code\WorkWeb\red-platform-update.zip`（302KB，20 条目）：
   - `server.js`（最新，含步骤 9–15：admin 保护、11 条资源、二维码域名自适应、/videos、/gallery）
@@ -711,12 +729,14 @@ nssm start RedPlatform
 - 同步脚本逻辑：因改了 server.js，必须**删服务器 db.json 再重启**以应用新 defaults（lowdb 不覆盖旧数组）。
 
 **服务器执行（用户做，详见下方"详细流程"）**：
+
 1. 传 `red-platform-update.zip` 到服务器（RDP 驱动器映射 / Workbench 文件助手）。
 2. 解压到 `C:\red-platform-update`。
 3. 管理员 PowerShell：`cd C:\red-platform-update` → `powershell -ExecutionPolicy Bypass -File .\update.ps1`。
 4. 健康检查 + 浏览器验证（首页、资源库 11 条、C++ 下载三件套、admin 登录保护）。
 
 **⚠️ 注意**：
+
 - 删 db.json 会重置示例投稿/帖子（均为示例数据，可接受）。
 - videos/ 为空：资源页视频当前点开提示"暂未上线"（videoUrl:'#'），待用户给地址。
 - gallery/ 为占位图，待用户替换真实照片。
@@ -728,6 +748,7 @@ nssm start RedPlatform
 > 用户新要求：取消图库主题文字介绍，仅展示图片；图片支持点击放大预览与下载；重走长征路 6 张、大别山往事 6 张、茶文化 4 张（共 16）。
 
 **改动（resources.html + style.css）**：
+
 - `GALLERY` 数组扩为 16 条：`cz1-6`(changzheng) / `db1-6`(dabie) / `te1-4`(teaculture)，**去掉 title/note 字段**（仅 cat+src）。
 - `loadGallery()` 渲染改为：仅 `<img>` + 点击 `openImg(src)` 放大弹窗 + 悬浮"⬇ 下载"角标(`<a download>`)。删 `.g-meta` 文字区。
 - 新增 `#imgModal`（图片放大预览弹窗）：`openImg/closeImg`，点击遮罩关闭，含"下载原图"按钮。
@@ -738,10 +759,11 @@ nssm start RedPlatform
 **已重建 `red-platform-update.zip`**（28 条目，含新 public + 16 占位图 + server.js + downloads + update.ps1）。`update.ps1` 已含同步 gallery/。
 
 **用户后续操作（无需我再改源码的前提）**：把真实照片按文件名放入服务器 `C:\red-platform\gallery\`：
+
 - 重走长征路 6 张 → `cz1.jpg … cz6.jpg`
 - 大别山往事 6 张 → `db1.jpg … db6.jpg`
-- 茶文化 4 张 → `te1.jpg … te4.jpg`
-覆盖占位图后浏览器硬刷新即显示（gallery 为静态目录，免重启）。若用户用其他文件名，发清单给我改 GALLERY 数组 src 即可（一行一处）。
+- 茶文化 4 张 → `te1.jpg … te4.jpg`  
+  覆盖占位图后浏览器硬刷新即显示（gallery 为静态目录，免重启）。若用户用其他文件名，发清单给我改 GALLERY 数组 src 即可（一行一处）。
 
 ---
 
@@ -750,6 +772,7 @@ nssm start RedPlatform
 **用户要求**：把大别山往事 6 个标题文案依次替换为真实文案（老区来信 / 革命家书 / 森林中的红军医院 / 雪山草地行军记 / 回顾长征 / 列宁号），版本全部 AI 数字人；6 个渐变封面文字统一显示「大别山往事」；gallery/videos 素材用户已本地备好，待完成后给茶文化视频链接替换。
 
 **改动**：
+
 - `server.js` resources 默认值：
   - `dabie` r5–r10：标题/desc 全部替换为真实文案；均加 `series:'大别山往事'`、`version:'ai'`、`videoUrl` 接线（r5→`/videos/1.mp4` … r10→`/videos/6.mp4`）。
   - `changzheng` r1–r4：补 `videoUrl`（r1→`/videos/01.mp4` … r4→`/videos/04.mp4`）。
@@ -761,11 +784,13 @@ nssm start RedPlatform
 **本地校验（4321，删 db.json 重启）**：`/api/resources` 共 11 条；dabie 6 条标题正确、`series=大别山往事`、`videoUrl=/videos/1-6.mp4`；`gallery/db1.jpg`→200；`videos/1.mp4`→200 video/mp4。
 
 **部署（用户做）**：
+
 1. 传 `red-platform-update.zip` 到服务器解压 `C:\red-platform-update`，管理员 PowerShell 跑 `update.ps1`（同步代码+gallery、删 db.json、重启；含 videos 同步分支）。
 2. 视频单独处理：把本地 10 个 mp4（01-04=长征、1-6=大别山）拷到服务器 `C:\red-platform\videos\`（静态目录，丢入即生效，免重启）；或解压后先放入 `C:\red-platform-update\videos\` 再跑脚本。
 3. 验证 11 条视频可播、16 图可看。
 
 **⚠️ 待确认/待补**：
+
 - 【待确认】视频文件↔标题顺序为假设：01-04.mp4=长征1-4期顺序、1-6.mp4=大别山1-6期顺序。用户需观看核对，若某文件错配告知，我改 `videoUrl` 即可。
 - 弹性 IP / HTTPS（P1/P2）未动。
 
@@ -776,6 +801,7 @@ nssm start RedPlatform
 **用户确认**：视频文件↔标题顺序核对无误（r1–r10 接线保持）；并提供茶文化视频抖音跳转链接。
 
 **改动**：
+
 - `server.js`：r11 `videoUrl` 由 `#` 改为抖音短链 `https://v.douyin.com/3DP2cepSv8M/`（用户贴文含分享文案残片 `03/04 PXM:/ h@b.AT :3pm`，仅取干净 URL）。r11 仍为 `version:'real'`（真人实拍）。
 - `public/resources.html`：`play()` 改造——服务器直链（.mp4/.webm/.ogg）仍用 `<video>` 播放；**外部平台链接改为弹窗内"前往平台观看"按钮（新窗口打开）**，不再用 `<iframe>` 内嵌。原因：抖音等有 X-Frame-Options 拦截，iframe 会"拒绝连接"；改按钮后手机端可唤起抖音 App 播放，预览也不会出现死 iframe。
 - 同步：`red-platform-public/public/{resources.html,css/style.css}` 已复制；`gallery/db1-6.jpg` 大写后缀已统一小写（步骤17）。
@@ -784,6 +810,7 @@ nssm start RedPlatform
 **本地校验（4321 重启，删 db.json）**：health OK；r11 title+videoUrl 正确；共 11 条；resources.html/index.html 200；videos/01.mp4、videos/6.mp4 均 200 video/mp4。
 
 **⚠️ 部署（用户先本地预览，后再决定）**：
+
 - 更新包不含视频：服务器上把本地 10 个 mp4 直接丢进 `C:\red-platform\videos\`（静态目录，免重启）或解压后放 `C:\red-platform-update\videos\` 跑脚本。
 - 其余同前：传包→解压 `C:\red-platform-update`→管理员 PowerShell 跑 `update.ps1`（同步 server.js/public/downloads/gallery、删 db.json、重启）。
 - 弹性 IP / HTTPS（P1/P2）仍待排期。
@@ -793,12 +820,14 @@ nssm start RedPlatform
 ## 步骤 19 — 茶文化(r11)卡片文案与展示微调（2026-08-18）
 
 **用户要求**：
+
 1. 茶文化渐变色块中间文字改为「茶文化」（去掉「· 真人实拍 ·」）。
 2. 去掉「真人实拍」字样。
 3. 红色标题改为「信阳毛尖：一部流淌在淮河之畔的绿色史诗」。
 4. 底部小字改为「讲述一场跨越千年的山水对话与匠心修行」。
 
 **改动**：
+
 - `server.js`：r11 `title` 改为`信阳毛尖：一部流淌在淮河之畔的绿色史诗`、`desc` 改为`讲述一场跨越千年的山水对话与匠心修行。`；`version:'real'` 保留（数据层，仅不再展示）。
 - `public/resources.html`：
   - 封面渲染：无 `series` 时只显示 `CAT[r.category]`（即「茶文化」），不再拼接 `· 真人实拍 ·`。
@@ -817,6 +846,7 @@ nssm start RedPlatform
 **用户决策**：去掉"三省联动"环节，将原"作品征集(模块二)"与"三省交流(模块三)"合并为"全国红色作品联展"，含点赞 + 精选留言，弱化地域（去掉鄂豫皖三省限制，改为自由地区字段）；保留独立投稿页 submit.html。
 
 **改动文件**：
+
 - `server.js`：
   - 数据模型：`submissions` 增加 `region`(自由地区)、`likes`(点赞数)、`comments:[{author,content,createdAt,featured}]`；删除 `posts` 集合与原 3 条省份帖，迁移为 4 条 `approved` 作品（含 s2 一条 `featured` 精选留言示例）。
   - 删除 `/api/posts` 两个接口（province 限制已废）。
@@ -830,6 +860,7 @@ nssm start RedPlatform
 - `public/css/style.css`：新增 `region-tag / wall-grid / work / like-btn / comments / comment / comment-form` 样式。
 
 **校验（本地 4321，删 db.json 重启）**：
+
 - health OK；`GET /api/submissions?status=approved` → 4 条；公开评论仅 featured（s2=1，其余 0）。
 - `POST .../s1/like` → likes+1；`POST .../s1/comments` 返回 ok，复查公开评论仍为 0（安全模型生效）。
 - `GET /api/posts` → 404（已移除）。页面 index/exchange/submit/admin/resources 均 200；index 已无"三省"字样。
@@ -837,6 +868,7 @@ nssm start RedPlatform
 **⚠️ 部署**：改了 `server.js` 数据结构 → 上线必须**删 `C:\red-platform\data\db.json` 再重启**（否则 lowdb 不覆盖旧数据）；前端走 `red-platform-update.zip`（24.9MB / 28 条目，不含 videos）覆盖 `public/`；视频仍单独拷 `C:\red-platform\videos\`。
 
 **待确认/待补**：
+
 - 原 3 条省份示例帖已转为通用"已通过"作品（region 标 湖北·红安/河南·新县/安徽·金寨），如需改文案或地区标签告知。
 - 点赞为免登录简单计数（小站够用），如需防刷可加 IP 去重。
 - 弹性 IP / HTTPS（P1/P2）仍待排期。
@@ -850,6 +882,7 @@ nssm start RedPlatform
 **根因**：`public/css/style.css` 中 `.badge` 设置了 `margin: 6px 6px 0 0`，而 `.region-tag` 没有顶部 margin，两者顶部相差 6px。
 
 **修复**：
+
 - `.work-head` 的 `gap` 由 `0` 改为 `8px`，让标签之间有固定间距。
 - 新增 `.work-head .badge { margin: 0; }` 与 `.work-head .region-tag { margin: 0; }`，在作品卡片头部覆盖全局 badge margin，使两个标签顶部对齐。
 
@@ -866,6 +899,7 @@ nssm start RedPlatform
 **排查**：全仓库 `三省` 命中集中在 `public/cpp.html`（3处）、`public/resources.html`（2处）、`README.md`、`package.json`、`素材清单.md`（历史/配置，`deploy-log.md` 与 `server.js` 合并注释保留）。
 
 **改动**：
+
 - `public/cpp.html`：导航"三省交流"→"作品联展"；正文"三省交流平台"→"全国作品联展"；页脚"三省云端交流"→"全国作品联展"；顺手把指向 exchange 的"发布研学感悟"→"看作品联展"（与 resources 页脚措辞一致，因发帖功能已移除）。
 - `public/resources.html`：导航"三省交流"→"作品联展"；页脚"三省云端交流"→"全国作品联展"；"发布研学感悟"→"看作品联展"。
 - `README.md`：模块三改"全国红色作品联展"；数据说明"交流发帖"→"联展留言"；接口一览补 like/comments 并移除已删除的 `/api/posts` 两行。
@@ -881,12 +915,14 @@ nssm start RedPlatform
 ## 步骤 22 — 打包完成与上线步骤（2026-08-18 00:45）
 
 **打包结果**：重打 `red-platform-update.zip` = **23.73 MB / 28 条目**。
+
 - 含：`server.js`（步骤 19 结构，含 `/api/health`）、`update.ps1`、最新 `public/`（步骤 20 标签对齐 + 步骤 21 三省清除）、`downloads/`、`gallery/`。
 - 不含 `videos/`（0 条目，390MB 单独拷，避免打包过大/中断）。
 - 本地 `/api/health` 校验 OK（`{"ok":true}`）。
 - 包位置：`D:\MiMo\Code\WorkWeb\red-platform-update.zip`
 
 **服务器上线（用户在 RDP 管理员会话执行）**：
+
 1. **取包**：把 `red-platform-update.zip` 与本地 `videos/` 文件夹传到服务器。RDP 登录后本机磁盘会映射进远程会话，直接拖拽即可；或用 WinSCP / 阿里云 OSS 中转。
 2. **解压**：在服务器解压 `red-platform-update.zip` → `C:\red-platform-update`（得到 server.js / update.ps1 / public / downloads / gallery）。
 3. **拷视频**：若服务器 `C:\red-platform\videos\` 还缺这 10 个文件（`01.mp4,02.mp4,03.mp4,04.mp4,1.mp4~6.mp4`），把本地 `videos/` 整个复制到 `C:\red-platform\videos\`（覆盖同名即可）。
@@ -898,12 +934,283 @@ nssm start RedPlatform
    脚本自动：停 `RedPlatform` 服务 → 同步 server.js/public/downloads/gallery → **删旧 db.json 重建** → 启服务 → 健康检查（localhost:80/api/health 200）。
 5. **看结果**：脚本末尾显示「健康检查 OK」即成功；失败查 `C:\red-platform\logs\service.log`，或手动 `Restart-Service RedPlatform -Force`。
 
-**上线验证（浏览器，公网）**：访问 http://47.98.62.190 ；重点核对：
+**上线验证（浏览器，公网）**：访问 <http://47.98.62.190> ；重点核对：
+
 - `cpp.html` 导航/正文/页脚已无「三省交流」字样；
 - 作品联展卡片「类型标签」与「地区标签」水平对齐；
 - 资源库点开任意视频可正常播放。
 
 **⚠️ 风险提示**：
+
 - update.ps1 会删除 `C:\red-platform\data\db.json` 强制重建，**清空服务器上已有投稿作品**（恢复为初始示例数据）。若需保留历史投稿，先备份该 db.json 再手动迁移。本次 server.js 数据结构已变（新增 region/likes/comments、删除 posts 集合），不删 db.json 会导致旧数据字段缺失、联展页异常，故删除必须执行。
-- 弹性公网 IP / HTTPS（P1/P2）仍未处理，当前以 http://47.98.62.190 访问；非弹性 IP 若重启/释放会变动，已生成二维码将失效。
+- 弹性公网 IP / HTTPS（P1/P2）仍未处理，当前以 <http://47.98.62.190> 访问；非弹性 IP 若重启/释放会变动，已生成二维码将失效。
 - `admin.html` 后台登录保护已加（密码 86829114），但未做 IP/来源限制。
+
+---
+
+## 步骤 23 — update.ps1 一键更新脚本详解（2026-08-20）
+
+> 用户问：`red-platform-update-staging\update.ps1` 这个 `.ps1` 后缀的文件是干什么的？本节把它的用途、执行流程、关键设计点一次性写清。
+
+### 1. 这个文件是干嘛的
+
+`update.ps1` 是**红色教育平台的一键更新脚本**，专用于在阿里云服务器（Windows）上，把你打包好的新版本覆盖到线上运行目录并重启服务。
+
+**用法**：把 `red-platform-update.zip` 解压到服务器 `C:\red-platform-update` 后，在这个文件夹里**以管理员身份运行 PowerShell**，执行：
+
+```powershell
+cd C:\red-platform-update
+powershell -ExecutionPolicy Bypass -File .\update.ps1
+```
+
+脚本自动完成"停服务 → 覆盖新文件 → 清数据重建 → 启服务 → 健康检查"，看到 **`Health check OK`** 即上线成功。不需要手动停服务、拷文件、重启。
+
+### 2. 脚本执行流程（按源码顺序）
+
+| 阶段             | 动作                                                                       | 说明                                                |
+| -------------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
+| 1. 停服务         | 先 `nssm stop RedPlatform`，再 `Stop-Service` 兜底，等待 2 秒                     | 避免文件被占用导致拷贝失败                                     |
+| 2. 拷 server.js | `Copy-Item server.js → C:\red-platform\server.js -Force`                 | 后端主文件强制覆盖                                         |
+| 3. 同步文件夹       | `robocopy public / downloads / gallery → C:\red-platform\对应目录`（`/E /IS`） | 整目录覆盖；`/IS` 强制覆盖同名且内容相同文件                         |
+| 4. 清数据重建       | 删除 `C:\red-platform\data\db.json`                                        | 强制 lowdb 用最新 `defaults()` 重建（**会重置投稿/留言为初始示例数据**） |
+| 5. 启服务         | `nssm start RedPlatform`，再 `Start-Service` 兜底，等待 3 秒                     | 重新拉起网站                                            |
+| 6. 健康检查        | `Invoke-WebRequest http://localhost/api/health` 重试 5 次                   | 返回 200 即 `Health check OK`；全失败给出日志路径              |
+
+### 3. 关键设计点（均为历史踩坑的修复）
+
+- **纯英文 / ASCII 注释**：早期中文注释被服务器 GBK 编码误读导致乱码闪退，故整份脚本重写为英文，并仅在必要处保留纯 ASCII，规避编码问题。
+- **nssm 用完整路径** `C:\red-platform\nssm.exe`：早期因 nssm 不在 PATH 而报"找不到命令"，改用绝对路径解决（见步骤 7/8 的 nssm 坑）。
+- **`robocopy /IS`**：强制覆盖内容相同的文件——早期 robocopy 默认不覆盖同名文件，导致解压后的新 `public` 同步不上去、界面"没变"，加 `/IS` 后问题解决（见步骤 9 上线"界面未变"的修复）。
+- **`$Source = $PSScriptRoot`**：脚本以自身所在目录为源，因此必须**和 server.js / public / downloads / gallery 放在同一解压目录**（即 `C:\red-platform-update`）才能正确同步。
+
+### 4. 注意事项
+
+- **会清空数据**：步骤 4 删除 `db.json`，线上已有投稿作品会被重置为初始示例。若需保留历史投稿，先备份该文件再手动迁移；或临时注释掉脚本中 `Remove-Item "$InstallDir\data\db.json"` 那一行再跑。
+- **运行目录不可删**：脚本源在 `C:\red-platform-update`（暂存），实际服务跑在 `C:\red-platform`（运行目录）。`C:\red-platform` 是线上服务根，**切勿删除**；`C:\red-platform-update` 跑完可留作备份或清理。
+- **需管理员权限**：必须以"管理员身份运行 PowerShell"再调脚本，否则停/启服务会因权限不足失败。
+
+---
+
+## 步骤 24 — node_modules 文件夹作用详解（2026-08-20）
+
+> 用户问：`node_modules` 文件夹是干什么的？本节讲清它的角色、本项目里装了什么、为什么部署时必须带上它。
+
+### 1. 它是干什么的
+
+`node_modules` 是 **Node.js 项目的"本地依赖仓库"**。当你执行 `npm install`（或 `npm install express` 等）时，npm 会把这个项目 `package.json` 里声明的**第三方包及其所有间接依赖**，全部下载并解压到项目根目录下的 `node_modules/` 文件夹里。
+
+- 它不是你写的源码，而是**别人写好的、可复用的代码库**（框架、工具函数等）。
+- 项目真正运行时，`server.js` 里的 `require('express')` 之类的语句，就是去 `node_modules/` 里找对应包来加载。
+- 类比：相当于 Python 的 `site-packages/`、或前端构建的 `vendor/`——一个集中的"零件仓库"。
+
+### 2. 本项目里装了什么
+
+本项目后端（`server.js`）依赖极简，仅 4 个第三方包 + Node 内置模块：
+
+| 包名        | 作用                                                                        |
+| --------- | ------------------------------------------------------------------------- |
+| `express` | Web 框架，提供路由、静态文件服务（处理 `/`、`/api/*`、`/downloads`、`/videos`、`/gallery` 等请求） |
+| `lowdb`   | 轻量 JSON 数据库，读写 `data/db.json` 存储投稿/留言/资源等                                 |
+| `multer`  | 处理文件上传（如投稿图片等 `multipart/form-data`）                                      |
+| `qrcode`  | 生成二维码图片（资源页"手机扫码看视频"功能）                                                   |
+
+> `path` / `fs` / `crypto` 是 **Node 内置模块**，随 Node 运行时自带，不占 `node_modules`，无需安装。
+
+`node_modules/` 实际体积远不止这 4 个包——每个包还会带自己的依赖（例如 `express` 内部依赖 `body-parser`、`send`、`serve-static` 等十几个子包），这些"传递依赖"也一起装在里面，所以文件夹看起来文件很多、很大，是正常的。
+
+### 3. 为什么部署时必须带上它
+
+- **服务器靠它才能跑**：NSSM 启动的 `node C:\red-platform\server.js` 一启动就会 `require` 上述包。若 `C:\red-platform\node_modules` 缺失，服务会因"找不到模块"直接崩溃，网站打不开。
+- **离线部署**：阿里云服务器上不一定能联网或联网慢，因此部署包（`red-platform-deploy.zip`）里**预先打包了一份离线 node_modules**（约 9.8 MB），解压即用、无需现场 `npm install`。`deploy.ps1` 仅在检测到缺失时才尝试联网安装兜底。
+- **更新包不含它**：后续的 `red-platform-update.zip` 只更新 `server.js / public / downloads / gallery`，**不包含 node_modules**——因为依赖没变，服务器上已有的那一份继续用即可，避免每次更新都重新传几百 MB。
+
+### 4. 使用与维护注意
+
+- **运行目录里别删**：`C:\red-platform\node_modules` 是线上服务命脉，删除 = 网站挂掉。需要重装时，在服务器该目录下 `npm install` 即可（需联网）。
+- **不进版本库**：`.gitignore` 已把它排除（`node_modules/`），**不要提交到 GitHub**——它体积大、且 `npm install` 能据 `package.json` 精确重建，提交纯属浪费。别人拉取项目后跑一次 `npm install` 即可还原。
+- **不用手改**：里面对应的是第三方库的发布版本，手动改很容易改坏；要升级依赖就走 `npm update` / `npm install <包>@版本`。
+- **重装判定**：`deploy.ps1` 逻辑是"缺才装"——只有 `node_modules` 不存在时才联网 `npm install`；存在则跳过，节省部署时间。
+
+### 5. 一句话总结
+
+`node_modules` = 项目运行所需的"零件仓库"。本平台靠它加载 express/lowdb/multer/qrcode 四个核心包；首次部署已离线打包进去，线上更新不必重复传，且坚决不要删、不要提交 Git。
+
+---
+
+## 步骤 25 — C++ 程序为什么必须用 Release 而非 Debug（运行库依赖，2026-08-20）
+
+> 用户确认：C++ 闯关程序（步骤 11 的 `三下乡.cpp` / `长征党史闯关.exe`）打分发版要用 **Release**，不能用 Debug——Debug 版在别的电脑上可能缺运行库跑不起来。本节解释根因，并关联到步骤 11 的 `/MT` 静态链接建议。
+
+### 1. Debug 与 Release 到底差在哪（运行库视角）
+
+用 MSVC（Visual Studio / 易语言之外的标准 C++ 编译器）编译时，有 **Debug** 和 **Release** 两种标准配置。两者最关键的区别之一，是**链接了不同版本的 C/C++ 运行库（CRT，C Runtime）**：
+
+| 配置          | 链接的运行库           | 典型 DLL 文件名                                          | 谁机器上有                                                         |
+| ----------- | ---------------- | --------------------------------------------------- | ------------------------------------------------------------- |
+| **Debug**   | 调试版运行库（带 `D` 后缀） | `MSVCP140D.dll`、`VCRUNTIME140D.dll`、`UCRTBASED.dll` | **仅装了 Visual Studio 的开发机**                                    |
+| **Release** | 发布版运行库（无 `D`）    | `MSVCP140.dll`、`VCRUNTIME140.dll`                   | 装了 **Visual C++ 可再发行组件（Redistributable）** 的机器（大多数 Windows 都有） |
+
+文件名里的 **`D` = Debug**。Debug 构建在编译时把"我要用 `MSVCP140D.dll`"这条依赖写死进了 exe 的导入表。
+
+### 2. 为什么 Debug 版在别的电脑上跑不起来
+
+- **Microsoft 规定：调试版运行库（带 D 的 DLL）只随 Visual Studio 一起安装，绝不通过"Visual C++ 可再发行组件包"向普通用户分发。** 这是刻意的——调试运行库含未优化代码、断言检查、内部符号，不适合也不允许流向最终用户。
+- 于是，你把 Debug 的 `.exe` 拷到一台**只装了系统、没装 VS** 的电脑（比如学校机房、同事笔记本），Windows 启动时按导入表去找 `MSVCP140D.dll`，**找不到** → 直接弹窗报错：
+  > "由于找不到 MSVCP140D.dll，无法继续执行代码。重新安装程序可能会解决此问题。"
+- 普通用户没有这个 DLL，也拿不到（它不在可再发行包里），所以"重装程序"也救不了——除非那台电脑也装了整套 Visual Studio，这显然不现实。
+
+### 3. 为什么 Release 版通常能跑
+
+- Release 版依赖的是**不带 D 的运行库**（`MSVCP140.dll` 等），这套**包含在"Visual C++ 可再发行组件 (2015–2022)"里**，而该组件大多数 Windows 机器已预装（很多软件都依赖它），或用户可一键安装。
+- 所以 Release exe 在绝大多数目标电脑上能直接双击运行。
+
+### 4. 更稳的做法：`/MT` 静态链接（步骤 11 已推荐）
+
+Release 仍可能遇到"目标机恰好没装 VC++ 可再发行组件"的小概率情况。彻底规避的办法是**静态链接运行库**：
+
+- 编译时加 `/MT`（或 IDE 里把"运行库"设为**多线程 (/MT)**，而非默认的 `/MD` 动态链接）。
+- `/MT` 会把运行库**直接打包进 exe 内部**，生成物**不再依赖任何外部 `MSVCP*.dll`**——既不需要 VS，也不需要可再发行组件，拷到任何 Windows（Win7/10/11，64 位）都能跑。
+- 代价：exe 体积略增（运行库代码嵌进去了），但对这种几十~几百 KB 的小游戏可忽略。
+- 这正是步骤 11 路线 A 规划 `/MT`、并建议路线 B（用户本地编译）"设为静态链接运行库 MT 更佳"的原因。
+
+### 5. Debug 版不适合发布的其它理由（顺带一提）
+
+- **体积大、速度慢**：Debug 不优化、带调试符号与断言，运行明显慢于 Release。
+- **行为可能不同**：Debug 会把未初始化内存填成特定模式（如 `0xCC`/`0xCD`）以便排查，而 Release 不填——有些"release 下偶发崩溃 / debug 下正常"或反过来的 bug，根源就在这种差异，所以用 Debug 发给用户反而可能掩盖或引入问题。
+- **含调试信息**：泄露源码结构，无必要。
+
+### 6. 落到本项目（C++ 闯关程序）
+
+- 步骤 11 路线 B 由用户本地编译：务必选 **Release + x64**，并**把运行库设为 `/MT`（静态）**，得到不依赖外部 DLL 的 `长征党史闯关.exe`，再发我打包进 `cpp-longmarch-win.zip`。
+- 切勿用 Debug 配置发出去——机房/师生电脑普遍无 VS，必然因缺 `MSVCP140D.dll` 打不开。
+- 若日后在本助手环境用路线 A 编译，同样要 `/MT`（步骤 11 §3 已规划），且注意 EasyX 的 x64 库名与中文 GBK 渲染（见步骤 11 §3 编码风险）。
+
+**一句话**：Debug 链接"只在开发机存在的调试运行库"，所以换台没装 VS 的电脑就因缺 `MSVCP140D.dll` 起不来；Release 链接"大多数电脑都有的发布运行库"，而 `/MT` 静态链接干脆把运行库嵌进 exe，最稳，最适合分发到机房。
+
+---
+
+## 步骤 26 — 项目制作全过程复盘 + 代码体量评估（2026-08-29）
+
+> 用户提问：整个项目从头到尾的制作过程是怎样的？当前涉及多少行代码？按传统业务开发逻辑，体量如何？本节用实测数据 + 阶段叙事回答，供后续交接与立项参考。
+
+### 1. 代码行数实测（排除依赖/资源/数据）
+
+| 部分         | 文件                                                            | 行数           |
+| ---------- | ------------------------------------------------------------- | ------------ |
+| 后端         | `server.js`（Express + lowdb + multer + qrcode）                | **261**      |
+| 前端页面       | 6 个 HTML（index / cpp / resources / exchange / submit / admin） | **1013**     |
+| 前端样式       | `public/css/style.css`                                        | **472**      |
+| 前端脚本       | `public/js/reveal.js`（滚动动效，纯原生）                               | **68**       |
+| **应用代码合计** | 不含依赖 / 资源 / 数据                                                | **≈ 1814 行** |
+
+**体积都在哪（对照）**：
+
+- `node_modules` 第三方依赖 = **2188 个文件 / 1486 个 js / 10 MB**，**不计入项目代码**（`npm install` 产物，见步骤 24）。
+- 整个 `red-platform` 目录显示约 **2070 个文件**，其中约 **72% 是 `node_modules`**。→ **真正手写的就 1800 行出头**，仓库体积与代码工作量是两回事。
+
+### 2. 制作全过程复盘（按阶段）
+
+| 阶段          | 对应步骤     | 关键产出                                                                                           |
+| ----------- | -------- | ---------------------------------------------------------------------------------------------- |
+| ① 立项与部署方案   | 步骤 0–4   | 助手连不上服务器（安全组只放行用户 IP）→ 改为"一键部署包"方案；安全组开 80、转 EIP 指导                                            |
+| ② 首次部署踩坑    | 步骤 5–8   | 文件传输（RDP 映射 / Workbench 助手）；`deploy.ps1` 闪退、nssm 空值、`Can't open service!` 三个 Windows 部署坑逐个修掉   |
+| ③ 安全加固      | 步骤 9     | `admin.html` 加密码登录 + Bearer Token 鉴权，审核接口与待审数据收口                                               |
+| ④ 常驻与开机自启   | 步骤 10    | NSSM 注册 `RedPlatform` 服务，开机自动拉起                                                                |
+| ⑤ 内容与资源建设   | 步骤 11–12 | C++ 闯关程序封装为可分发 exe；党史题库 docx；课堂教程 PDF                                                          |
+| ⑥ 资源库与主题演进  | 步骤 13–18 | 视频弹窗播放器 → 茶文化改版 → 视频/图库双大类 + 二维码域名自适应 → 主题整改（重走长征路 / 大别山往事，共 11 条视频）→ 大别山真实文案与视频接线 → 茶文化抖音外链改造 |
+| ⑦ 结构整合      | 步骤 19–21 | "三省交流"合并为"全国红色作品联展"（点赞 + 精选留言）→ 标签对齐修复 → 全站清除"三省"残留                                            |
+| ⑧ 打包上线与文档沉淀 | 步骤 22–25 | 全量更新包 + `update.ps1`；补录 update.ps1、node_modules、Debug/Release 三篇原理说明                           |
+
+### 3. 体量评估（对照传统业务开发）
+
+**结论：轻量级全栈单体 / 单兵 MVP（原型级），但功能密度高。**
+
+| 参照物                                         | 典型体量                  |
+| ------------------------------------------- | --------------------- |
+| 传统企业级业务系统（Spring Boot + Vue + MySQL + 独立后台） | **5 万–50 万+ 行**，需团队协作 |
+| 一个标准业务模块（单表增删改查 + 列表 + 接口 + 库表）             | **约 1000–5000 行**     |
+| **本项目**                                     | **≈ 1814 行手写代码**      |
+
+- 本项目 1814 行覆盖：多页内容站 + 用户投稿/点赞/留言审核 + 带鉴权的管理后台 + 资源库（视频/图库/二维码）+ 文件下载 + 可分发原生 C++ 程序。
+- **"小代码、多功能"的原因**：技术栈极简——**零前端框架、零构建步骤**，仅用 `express/lowdb/multer/qrcode` 四个小库，连数据库都用 JSON 文件（lowdb）省掉整整一层。
+- 若用"传统业务开发"等价实现（Java/Spring + 前端框架 + 关系库 + 独立后台 + 对象存储），体量至少翻 **5–10 倍（1 万–2 万+ 行）**，且需前后端 + 运维 2–3 人。
+
+**一句话**：体量小（≈1800 行、单仓库、单人可维护），但"前端 + 后端 + 鉴权 + 数据库 + 文件服务 + 部署运维 + 原生程序分发"全链路都有，是**完整可上线的产品，不是 Demo**。
+
+---
+
+## 步骤 27 — 修改流程顺序复盘与正确做法（2026-08-29）
+
+> 用户提问：整个对话中，对项目各部分进行修改的**流程顺序**是否符合正常业务开发逻辑？各问题的正确做法是什么？本节做流程审计，供同类项目复用。
+
+### 1. 总体判定
+
+该项目走的&#x662F;**「目标驱动、边做边改、直接上生产」的原型式迭代**。
+
+- **优点**：上线极快、能跑、文档齐全（本 deploy-log 25+ 步即现成 runbook）。
+- **问题**：缺了四个正规环节——**需求/结构冻结、环境分层（dev/staging/prod）、安全前置、变更批次化**。后果是反复全量重部署 + 多次清 `db.json`。
+
+### 2. 实际顺序 vs 规范顺序（核心对照）
+
+| 维度      | 实际发生顺序                                 | 规范业务开发顺序                    |
+| ------- | -------------------------------------- | --------------------------- |
+| 需求/信息架构 | 边做边定，上线后仍在改模块划分与文案（步骤 19 合并、步骤 21 清残留） | 先定需求、站点地图、命名规范，**冻结后再开发**   |
+| 安全      | 公网暴露后（步骤 2–8）才加 admin 鉴权（步骤 9）         | 鉴权/访问控制 **Day-1**，暴露前必做     |
+| 环境      | 只有一台生产服务器，改动直推 prod                    | **dev → staging → prod** 分层 |
+| 数据      | 结构变了就删 `db.json` 重置                    | schema 版本化 / 迁移，数据不随发版清     |
+| 发布      | 小修分散成多轮全量部署                            | 改动批次化 + 本地/预发验证后**单次发布**    |
+| 资产      | 视频 / C++ / PDF 随 web 包走                | 大资产与独立产物走 **CDN / 独立发布**    |
+| 版本控制    | 大量改动后才 git init                        | **项目第一天就 git init**，增量提交    |
+
+### 3. 各问题点的正确做法
+
+**① 模块合并（步骤 19）后又单独修对齐（20）、清残留（21）**
+
+- 当时：结构合并、标签对齐、全站改名分了三轮部署。
+- 正确：**合并模块时一并做全站 `grep` 重命名 + UI 对齐自查**，本地预览通过后单次发布。改名尤其要一次性扫净（`cpp.html` / `resources.html` / 文档都曾漏"三省"）。
+
+**② admin 鉴权滞后于首次公网暴露**
+
+- 当时：`admin.html` 先裸奔公网，后才加 token。
+- 正确：任何管理面在暴露前必须有权限控制；上线 checklist 含"默认拒绝 + 鉴权就位"。这是 **P0**，不该等上线后补。
+
+**③ 反复删 `db.json` 重置（步骤 16 / 17 / 19 / 22）**
+
+- 当时：lowdb 文件库，结构一变就删库重建，生产投稿数据被清空。
+- 正确：**代码与数据分离**；上线前定稳 schema，之后结构变更用迁移（字段兼容 / 默认值），绝不随发版清生产数据。若用真实 DB（SQLite / PG）这点更突出。
+
+**④ 部署脚本问题在生产才暴露（update.ps1 乱码、界面未变）**
+
+- 当时：编码乱码、robocopy 不覆盖，都是服务器跑时才炸。
+- 正确：部署脚本纳入 git 并在 **staging 跑通**；`robocopy` 默认 `/IS` 或先清后同步；部署后自动 smoke test（比对版本号 / 首屏文案），避免"界面没变"才发现。
+
+**⑤ 04.mp4 超 Workbench 10MB 上传限制**
+
+- 当时：到上传时才发现限制，被迫切分卷。
+- 正确：大资产在**规划阶段**就走 OSS / 分卷 / 断点续传，不该卡在工具上限才补救。
+
+**⑥ 视频本地托管 + C++ / PDF 混进 web 更新包**
+
+- 当时：视频 390MB 拆出 zip，exe 与 PDF 当 web 包一部分。
+- 正确：**视频/大文件上 OSS/CDN**（本文档多处已记为待办，省流量与打包）；原生程序、生成文档是**独立发布物**，单独版本与构建，Web 包只含代码。
+
+**⑦ git 起步晚**
+
+- 当时：对话中段才 init。
+- 正确：项目第一天就 `git init` + 增量提交，便于回滚与审计。
+
+### 4. 公允评价（哪些不是"错"）
+
+- **早部署 + `update.ps1` 迭代是务实妥协**：因助手环境连不上服务器、只能由用户 RDP 手动跑，没有 CI/CD 条件，"早上线 + 一键更新"替代了 staging 循环，逻辑自洽——**但它替代不了真正的预发环境**。
+- **用户判断到位**：主动要求 admin 保护、指出 Debug/Release 运行库坑、追问 node_modules 作用——都是正经工程习惯。
+- **全程 25+ 步部署日志**：等于一份真实 runbook，很多团队都做不到。
+
+### 5. 若重来，推荐的标准流程
+
+1. 定需求 + 信息架构 + 命名规范（**冻结文案与模块**）
+2. `git init`，本地 dev 开发
+3. 安全（鉴权）与 schema **一并设计**
+4. 大资产走 OSS/CDN；原生程序 / 生成文档**独立发布**
+5. 部署脚本版本化，**先 staging 验证**
+6. **单次集成发布** + 自动 smoke test
+7. 生产仅做配置与监控

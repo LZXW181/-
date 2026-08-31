@@ -1,0 +1,38 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 250" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="250" width="820"></rect>
+<text fill="#00414A" font-size="12" font-weight="700" text-anchor="middle" x="410" y="24">IntersectionObserver：元素进出视口时触发回调</text>
+<!-- 视口 -->
+<rect fill="#fff" height="180" rx="8" stroke="#C8102E" stroke-dasharray="6 4" stroke-width="1.8" width="240" x="290" y="44"></rect>
+<text fill="#C8102E" font-size="10.5" font-weight="700" text-anchor="middle" x="410" y="64">浏览器视口（Viewport）</text>
+<!-- 页面元素 -->
+<rect fill="#EAF6EF" height="30" rx="5" stroke="#bfe3cd" width="160" x="330" y="76"></rect>
+<text fill="#1F7A4D" font-size="9.3" text-anchor="middle" x="410" y="96">已可见 → is-visible（不透明）</text>
+<rect fill="#FDEEF0" height="30" rx="5" stroke="#f3c7cd" width="160" x="330" y="116"></rect>
+<text fill="#9E0C24" font-size="9.3" text-anchor="middle" x="410" y="136">刚进入 → 添加 is-visible</text>
+<rect fill="#F7F8FA" height="30" rx="5" stroke="#e4e8ec" width="160" x="330" y="156"></rect>
+<text fill="#8b95a1" font-size="9.3" text-anchor="middle" x="410" y="176">未进入 → 透明 + 下移 16px</text>
+<rect fill="#F7F8FA" height="22" rx="5" stroke="#e4e8ec" width="160" x="330" y="196"></rect>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="410" y="211">离开视口 → 移除（回放动画）</text>
+<!-- 左侧说明 -->
+<rect fill="#fff" height="180" rx="8" stroke="#e4e8ec" width="238" x="30" y="44"></rect>
+<text fill="#00414A" font-size="10.5" font-weight="700" x="46" y="66">三步实现</text>
+<text fill="#5c6773" font-size="9.5" x="46" y="88">① HTML：给元素加 data-reveal</text>
+<text fill="#5c6773" font-size="9.5" x="46" y="106">② CSS：默认透明下移，</text>
+<text fill="#5c6773" font-size="9.5" x="58" y="121">.is-visible 时恢复</text>
+<text fill="#5c6773" font-size="9.5" x="46" y="143">③ JS：观察元素，进出视口时</text>
+<text fill="#5c6773" font-size="9.5" x="58" y="158">添加/移除 .is-visible</text>
+<text fill="#8b95a1" font-size="9" x="46" y="182">阈值 threshold: 0.12</text>
+<text fill="#8b95a1" font-size="9" x="46" y="198">= 露出 12% 即算"进入"</text>
+<text fill="#8b95a1" font-size="9" x="46" y="214">rootMargin 底部 -8% 提前收边</text>
+<!-- 右侧说明 -->
+<rect fill="#FBF3DE" height="180" rx="8" stroke="#f0dcb0" width="238" x="552" y="44"></rect>
+<text fill="#8A6100" font-size="10.5" font-weight="700" x="568" y="66">为什么不用 scroll 事件？</text>
+<text fill="#5c6773" font-size="9.3" x="568" y="88">scroll 事件每滚动一像素就触发，</text>
+<text fill="#5c6773" font-size="9.3" x="568" y="103">需要自己算元素位置，极耗性能。</text>
+<text fill="#5c6773" font-size="9.3" x="568" y="124">IntersectionObserver 由浏览器</text>
+<text fill="#5c6773" font-size="9.3" x="568" y="139">在"交叉状态变化"时才回调，</text>
+<text fill="#5c6773" font-size="9.3" x="568" y="154">高效且代码更短。</text>
+<text fill="#8A6100" font-size="9.3" x="568" y="180">老浏览器不支持时：直接全部显示，</text>
+<text fill="#8A6100" font-size="9.3" x="568" y="195">保证内容不会"消失"（降级方案）。</text>
+<text fill="#8A6100" font-size="9.3" x="568" y="212">这是本项目刻意做的兜底。</text>
+</svg>

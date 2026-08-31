@@ -1,0 +1,48 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="300" width="820"></rect>
+<line stroke="#e4e8ec" stroke-width="3" x1="60" x2="760" y1="70" y2="70"></line>
+<line stroke="#00414A" stroke-dasharray="700" stroke-dashoffset="0" stroke-width="3" x1="60" x2="760" y1="70" y2="70"></line>
+<!-- 节点 -->
+<g font-size="10.5">
+<circle cx="80" cy="70" fill="#C8102E" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="80" y="75">1</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="80" y="108">装环境</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="80" y="124">Node / VSCode</text>
+<circle cx="192" cy="70" fill="#C8102E" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="192" y="75">2</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="192" y="108">跑服务器</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="192" y="124">Hello World</text>
+<circle cx="304" cy="70" fill="#C8102E" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="304" y="75">3</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="304" y="108">数据层</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="304" y="124">lowdb 建模</text>
+<circle cx="416" cy="70" fill="#C8102E" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="416" y="75">4</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="416" y="108">写 API</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="416" y="124">接口 + 鉴权</text>
+<circle cx="528" cy="70" fill="#C8102E" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="528" y="75">5</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="528" y="108">做页面</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="528" y="124">6 个 HTML</text>
+<circle cx="640" cy="70" fill="#00414A" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="640" y="75">6</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="640" y="108">做模块</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="640" y="124">资源/联展/后台</text>
+<circle cx="752" cy="70" fill="#B8901F" r="17"></circle><text fill="#fff" font-weight="700" text-anchor="middle" x="752" y="75">7</text>
+<text fill="#1b1f23" font-weight="600" text-anchor="middle" x="752" y="108">上云部署</text>
+<text fill="#8b95a1" font-size="9.5" text-anchor="middle" x="752" y="124">NSSM + 公网</text>
+</g>
+<!-- 里程碑 -->
+<g>
+<rect fill="#FDEEF0" height="52" rx="7" stroke="#f3c7cd" width="150" x="52" y="164"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="600" text-anchor="middle" x="127" y="184">里程碑 A</text>
+<text fill="#5c6773" font-size="9.5" text-anchor="middle" x="127" y="201">本地能打开首页</text>
+<rect fill="#FDEEF0" height="52" rx="7" stroke="#f3c7cd" width="150" x="232" y="164"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="600" text-anchor="middle" x="307" y="184">里程碑 B</text>
+<text fill="#5c6773" font-size="9.5" text-anchor="middle" x="307" y="201">API 能返回数据</text>
+<rect fill="#E6F0F1" height="52" rx="7" stroke="#c2dcdf" width="150" x="412" y="164"></rect>
+<text fill="#00414A" font-size="10.5" font-weight="600" text-anchor="middle" x="487" y="184">里程碑 C</text>
+<text fill="#5c6773" font-size="9.5" text-anchor="middle" x="487" y="201">全流程能走通</text>
+<rect fill="#FBF3DE" height="52" rx="7" stroke="#f0dcb0" width="150" x="636" y="164"></rect>
+<text fill="#8A6100" font-size="10.5" font-weight="600" text-anchor="middle" x="711" y="184">里程碑 D</text>
+<text fill="#5c6773" font-size="9.5" text-anchor="middle" x="711" y="201">公网能访问</text>
+</g>
+<!-- 说明 -->
+<rect fill="#fff" height="46" rx="8" stroke="#e4e8ec" width="734" x="52" y="236"></rect>
+<text fill="#5c6773" font-size="10.5" x="70" y="256">第 1–2 章：让程序"跑起来"　│　第 3–4 章：让程序"能存能取"　│　第 5–6 章：让程序"好看好用"</text>
+<text fill="#5c6773" font-size="10.5" x="70" y="273">第 7 章：独立交付的 C++ 教具　│　第 8 章：让全世界都能访问　│　第 9–10 章：验收、排错与进阶</text>
+</svg>

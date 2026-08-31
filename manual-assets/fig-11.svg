@@ -1,0 +1,41 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 280" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="280" width="820"></rect>
+<!-- 用户 -->
+<rect fill="#fff" height="62" rx="8" stroke="#00414A" stroke-width="1.6" width="120" x="24" y="106"></rect>
+<text fill="#00414A" font-size="10.5" font-weight="700" text-anchor="middle" x="84" y="130">用户浏览器</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="84" y="148">任意联网设备</text>
+<path d="M150 137 L 196 137" marker-end="url(#e1)" stroke="#C8102E" stroke-width="2"></path>
+<text fill="#C8102E" font-size="9" text-anchor="middle" x="173" y="130">:80</text>
+<!-- 安全组 -->
+<rect fill="#FFF6E0" height="94" rx="8" stroke="#B8901F" stroke-width="1.8" width="136" x="202" y="90"></rect>
+<text fill="#8A6100" font-size="10.5" font-weight="700" text-anchor="middle" x="270" y="112">阿里云安全组</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="270" y="130">入方向放行 80</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="270" y="146">（不放行 = 访问不到）</text>
+<text fill="#8b95a1" font-size="8.8" text-anchor="middle" x="270" y="164">第一道门</text>
+<path d="M344 137 L 390 137" marker-end="url(#e1)" stroke="#C8102E" stroke-width="2"></path>
+<!-- 防火墙 -->
+<rect fill="#FFF6E0" height="94" rx="8" stroke="#B8901F" stroke-width="1.8" width="136" x="396" y="90"></rect>
+<text fill="#8A6100" font-size="10.5" font-weight="700" text-anchor="middle" x="464" y="112">Windows 防火墙</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="464" y="130">入站规则放行 80</text>
+<text fill="#5c6773" font-size="9" text-anchor="middle" x="464" y="146">（两层，别只配一层）</text>
+<text fill="#8b95a1" font-size="8.8" text-anchor="middle" x="464" y="164">第二道门</text>
+<path d="M538 137 L 584 137" marker-end="url(#e1)" stroke="#C8102E" stroke-width="2"></path>
+<!-- ECS -->
+<rect fill="#fff" height="186" rx="9" stroke="#C8102E" stroke-width="1.8" width="206" x="590" y="44"></rect>
+<text fill="#9E0C24" font-size="11" font-weight="700" text-anchor="middle" x="693" y="66">ECS 云服务器</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="693" y="82">Windows Server 2022</text>
+<rect fill="#FDEEF0" height="34" rx="6" stroke="#f3c7cd" width="178" x="604" y="92"></rect>
+<text fill="#9E0C24" font-size="9.6" text-anchor="middle" x="693" y="114">NSSM 服务 RedPlatform</text>
+<path d="M693 130 L 693 146" marker-end="url(#e2)" stroke="#8b95a1" stroke-width="1.5"></path>
+<rect fill="#F7F8FA" height="30" rx="6" stroke="#e4e8ec" width="178" x="604" y="150"></rect>
+<text fill="#5c6773" font-size="9.4" text-anchor="middle" x="693" y="170">node C:\red-platform\server.js</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="693" y="196">开机自启 · 崩溃自动拉起</text>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="693" y="212">日志 C:\red-platform\logs\</text>
+<!-- 说明 -->
+<rect fill="#FDEEF0" height="34" rx="7" stroke="#f3c7cd" width="530" x="24" y="196"></rect>
+<text fill="#9E0C24" font-size="9.4" x="40" y="218">两道门缺一不可：安全组是"云厂商的墙"，防火墙是"操作系统自己的墙"，任何一层没开都访问不了。</text>
+<defs>
+<marker id="e1" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="3"><path d="M0,0 L0,6 L8,3 z" fill="#C8102E"></path></marker>
+<marker id="e2" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#8b95a1"></path></marker>
+</defs>
+</svg>

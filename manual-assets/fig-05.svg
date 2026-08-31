@@ -1,0 +1,29 @@
+<svg font-family="-apple-system,'Noto Sans SC',sans-serif" viewbox="0 0 820 210" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#FBFBFC" height="210" width="820"></rect>
+<rect fill="#FDEEF0" height="46" rx="8" stroke="#f3c7cd" width="150" x="30" y="30"></rect>
+<text fill="#9E0C24" font-size="11" font-weight="700" text-anchor="middle" x="105" y="58">启动服务</text>
+<path d="M186 53 L 236 53" marker-end="url(#m1)" stroke="#8b95a1" stroke-width="1.6"></path>
+<rect fill="#fff" height="54" rx="8" stroke="#e4e8ec" width="168" x="242" y="26"></rect>
+<text fill="#1b1f23" font-size="10.5" font-weight="600" text-anchor="middle" x="326" y="46">db.json 存在吗？</text>
+<path d="M410 40 L 470 40" marker-end="url(#m1)" stroke="#8b95a1" stroke-width="1.6"></path>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="440" y="33">不存在</text>
+<rect fill="#EAF6EF" height="40" rx="8" stroke="#bfe3cd" width="200" x="476" y="18"></rect>
+<text fill="#1F7A4D" font-size="10.5" text-anchor="middle" x="576" y="43">用 defaults 的数据创建 db.json</text>
+<path d="M326 86 L 326 116" marker-end="url(#m1)" stroke="#8b95a1" stroke-width="1.6"></path>
+<text fill="#8b95a1" font-size="9" x="380" y="104">存在</text>
+<rect fill="#fff" height="46" rx="8" stroke="#e4e8ec" width="168" x="242" y="122"></rect>
+<text fill="#1b1f23" font-size="10.3" text-anchor="middle" x="326" y="150">该字段已存在吗？</text>
+<path d="M410 145 L 470 145" marker-end="url(#m1)" stroke="#8b95a1" stroke-width="1.6"></path>
+<text fill="#8b95a1" font-size="9" text-anchor="middle" x="440" y="138">不存在</text>
+<rect fill="#FFF6E0" height="38" rx="8" stroke="#f0dcb0" width="200" x="476" y="126"></rect>
+<text fill="#8A6100" font-size="10.3" text-anchor="middle" x="576" y="150">补上这个字段（用默认值）</text>
+<path d="M326 174 L 326 194" marker-end="url(#m2)" stroke="#C8102E" stroke-width="1.8"></path>
+<text fill="#C8102E" font-size="9" x="380" y="190">已存在</text>
+<rect fill="#FDEEF0" height="50" rx="8" stroke="#C8102E" stroke-width="1.6" width="196" x="30" y="122"></rect>
+<text fill="#9E0C24" font-size="10.5" font-weight="700" text-anchor="middle" x="128" y="143">原样保留，一个字都不改！</text>
+<text fill="#5c6773" font-size="9.3" text-anchor="middle" x="128" y="160">你代码里改的默认值被完全忽略</text>
+<defs>
+<marker id="m1" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#8b95a1"></path></marker>
+<marker id="m2" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="2.6"><path d="M0,0 L0,5.2 L7,2.6 z" fill="#C8102E"></path></marker>
+</defs>
+</svg>
