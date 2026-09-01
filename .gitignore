@@ -22,3 +22,8 @@ Thumbs.db
 # Redundant duplicates (canonical copies already live in downloads/)
 /cpp-classroom-guide.pdf
 /longmarch-question-bank.docx
+
+# 本地预览截图 / 临时调试产物（不入库）
+preview-*.png
+preview-*.html
+scripts/
