@@ -193,30 +193,8 @@ a { color: var(--ink); text-decoration: none; }
     drop-shadow(0 0 4px rgba(255, 196, 0, .25))
     drop-shadow(0 4px 6px rgba(0, 0, 0, .35));
 }
-.hero-figure-seal {
-  position: absolute; left: 22px; top: 18px; z-index: 2;
-  width: 40px; height: 40px;
-  background: rgba(255, 196, 0, .12);
-  border: 1.5px solid rgba(255, 196, 0, .75);
-  color: #FFD66B;
-  border-radius: 4px;
-  display: grid; place-items: center;
-  font-family: "STKaiti","KaiTi","Kaiti SC","楷体",serif;
-  font-weight: 700; font-size: 22px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-}
-.hero-figure-byline {
-  position: absolute; right: 24px; top: 26px; z-index: 2;
-  color: #FFD66B;
-  font-family: "STKaiti","KaiTi","Kaiti SC","楷体",serif;
-  font-size: 15px; font-weight: 700; letter-spacing: 3px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
-  white-space: nowrap;
-}
 @media (max-width: 768px) {
   .hero-figure { height: 140px; margin-left: calc(-1 * var(--s-4)); margin-right: calc(-1 * var(--s-4)); }
-  .hero-figure-seal { width: 30px; height: 30px; font-size: 16px; left: 14px; top: 12px; }
-  .hero-figure-byline { font-size: 11px; letter-spacing: 1.5px; right: 14px; top: 18px; }
 }
 .hero-silhouette { display: none; } /* 旧版单人物军号剪影下线 */
 .hero p {
