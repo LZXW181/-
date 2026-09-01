@@ -542,6 +542,9 @@ footer.site-footer .container { padding-bottom: 0; }
 @media (max-width: 560px) {
   .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
   .hero { padding: var(--s-6) var(--s-4); }
+  /* hero 的 padding-bottom 缩成 --s-6，剪影层下探深度需同步收窄，
+     否则底部 48px 剪影（人脚）被 hero 圆角裁掉 */
+  .hero-figure { margin-bottom: calc(-1 * var(--s-6)); }
   .hero h1 { font-size: 24px; }
   .footer-grid { grid-template-columns: 1fr; }
   .brand { font-size: 17px; }
