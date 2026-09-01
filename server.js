@@ -71,7 +71,7 @@ db.defaults({
     { id: 'r9', title: '回顾长征：漫漫征途铸就不朽丰碑', category: 'dabie', version: 'ai', series: '大别山往事', videoUrl: '/videos/5.mp4', desc: '梳理长征历史背景，讲述二万五千里伟大征程，感悟红军坚韧不屈的革命精神。' },
     { id: 'r10', title: '"列宁号"：河滩擒敌机的苏区传奇', category: 'dabie', version: 'ai', series: '大别山往事', videoUrl: '/videos/6.mp4', desc: '讲述黄锦思笔下的红色往事，再现鄂豫皖苏区赤卫队与群众俘获敌机，诞生红军首架飞机“列宁号”的历史故事。' },
     // 茶文化（真人实拍）
-    { id: 'r11', title: '信阳毛尖：一部流淌在淮河之畔的绿色史诗', category: 'teaculture', version: 'real', videoUrl: 'https://v.douyin.com/3DP2cepSv8M/', desc: '讲述一场跨越千年的山水对话与匠心修行。' }
+    { id: 'r11', title: '茶文化：一部流淌在淮河之畔的绿色史诗', category: 'teaculture', version: 'real', videoUrl: 'https://v.douyin.com/3DP2cepSv8M/', desc: '讲述一场跨越千年的山水对话与匠心修行。' }
   ],
   // 作品联展（原"作品征集"与"三省交流"合并）：region 为自由地区，likes 点赞数，comments 留言（仅 featured 公开）
   submissions: [
