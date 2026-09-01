@@ -164,7 +164,9 @@ a { color: var(--ink); text-decoration: none; }
 /* 红色记忆：5 人剪影通栏铺在 hero 底边（替换原深色小框+内嵌山的"丑"版） */
 .hero-figure {
   position: relative;
-  margin: var(--s-5) calc(-1 * var(--s-6)) calc(-1 * var(--s-6));
+  /* 下 margin 突破到 hero 元素最底（-32px = -padding-bottom），让 floor 覆盖圆角最底 16px，
+     避免 hero 圆角底部漏出鲜红长条 */
+  margin: var(--s-5) calc(-1 * var(--s-6)) calc(-1 * var(--s-6) - 16px);
   height: clamp(170px, 22vw, 230px);
   overflow: hidden;
   pointer-events: none;
