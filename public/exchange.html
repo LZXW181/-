@@ -106,13 +106,25 @@
       }).join('');
     }
 
+    /* 点赞红星：冒出 → 闪烁 → 消散（尊重"减少动态效果"偏好时静默跳过） */
+    function popStar(btn) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const old = btn.querySelector('.like-star');
+      if (old) old.remove();
+      const s = document.createElement('span');
+      s.className = 'like-star';
+      s.textContent = '★';
+      btn.appendChild(s);
+      s.addEventListener('animationend', () => s.remove());
+    }
+
     document.getElementById('wall').addEventListener('click', async e => {
       const likeBtn = e.target.closest('[data-like]');
       if (likeBtn) {
         const id = likeBtn.dataset.like;
         const r = await fetch('/api/submissions/' + id + '/like', { method: 'POST' });
         const d = await r.json();
-        if (d.ok) likeBtn.querySelector('.lc').textContent = d.likes;
+        if (d.ok) { likeBtn.querySelector('.lc').textContent = d.likes; popStar(likeBtn); }
         return;
       }
       const cmtBtn = e.target.closest('[data-cmt]');
@@ -140,5 +152,6 @@
     });
     loadWall();
   </script>
+  <script src="/js/journey.js"></script>
 </body>
 </html>
