@@ -169,16 +169,17 @@ a { color: var(--ink); text-decoration: none; }
   overflow: hidden;
   pointer-events: none;
 }
-/* 暗红地平线渐变：上方透明（让 hero 红色穿透）、下方深暗（让红色主体显形） */
+/* 暗红地平线渐变：与 hero 红底连续融合，不再出现纯黑硬收尾。
+   顶部与 hero 同色（透明）→ 中段柔和暗红 → 底部深暗红收尾，整体红系纵深。 */
 .hero-figure-floor {
   position: absolute; inset: 0; z-index: 0;
   background: linear-gradient(180deg,
-    rgba(58,3,7,0) 0%,
-    rgba(58,3,7,0) 18%,
-    rgba(46,4,8,.30) 38%,
-    rgba(30,2,4,.62) 62%,
-    rgba(20,1,2,.88) 85%,
-    rgba(15,0,1,1) 100%);
+    rgba(200,16,46,0) 0%,
+    rgba(168,13,36,0) 22%,
+    rgba(122,8,24,.22) 42%,
+    rgba(84,5,14,.52) 64%,
+    rgba(58,3,9,.80) 86%,
+    rgba(44,2,6,.93) 100%);
 }
 /* 5 人剪影主体：通栏居中，金色微光描边让红色在深色基底上显形 */
 .hero-figure-silhouette {
@@ -189,9 +190,9 @@ a { color: var(--ink); text-decoration: none; }
   max-width: 1100px; min-width: 540px;
   object-fit: contain;
   filter:
-    drop-shadow(0 -1px 0 rgba(255, 196, 0, .55))
-    drop-shadow(0 0 4px rgba(255, 196, 0, .25))
-    drop-shadow(0 4px 6px rgba(0, 0, 0, .35));
+    drop-shadow(0 -1px 0 rgba(255, 196, 0, .7))
+    drop-shadow(0 0 5px rgba(255, 196, 0, .35))
+    drop-shadow(0 3px 5px rgba(0, 0, 0, .3));
 }
 @media (max-width: 768px) {
   .hero-figure { height: 140px; margin-left: calc(-1 * var(--s-4)); margin-right: calc(-1 * var(--s-4)); }
