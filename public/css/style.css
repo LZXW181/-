@@ -515,7 +515,8 @@ footer.site-footer {
   background-image: url('/img/ridge.svg');
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: 100% 100%;
+  /* 高度按图片比例（宽÷6）并锚定底部：避免窄而高的手机页脚把山纵向拉糊 */
+  background-size: 100% auto;
 }
 footer.site-footer .container { padding-bottom: 0; }
 .footer-grid {
