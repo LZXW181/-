@@ -1,0 +1,200 @@
+{
+  "resources": [
+    {
+      "id": "r1",
+      "title": "第一期：花山寨定策",
+      "category": "changzheng",
+      "version": "ai",
+      "series": "重走红二十五军长征路",
+      "videoUrl": "/videos/01.mp4",
+      "desc": "由 AI 数字人讲述北上开辟新的革命根据地，适合小学课堂科普。"
+    },
+    {
+      "id": "r2",
+      "title": "第二期：红二十五军正式出征",
+      "category": "changzheng",
+      "version": "ai",
+      "series": "重走红二十五军长征路",
+      "videoUrl": "/videos/02.mp4",
+      "desc": "由 AI 数字人讲述“从古银杏树下走出的长征路”。"
+    },
+    {
+      "id": "r3",
+      "title": "第三期：英雄母亲何大妈",
+      "category": "changzheng",
+      "version": "ai",
+      "series": "重走红二十五军长征路",
+      "videoUrl": "/videos/03.mp4",
+      "desc": "AI 数字人解读“何大妈与红军战士的军民情谊”。"
+    },
+    {
+      "id": "r4",
+      "title": "第四期：寻访北安茶场",
+      "category": "changzheng",
+      "version": "ai",
+      "series": "重走红二十五军长征路",
+      "videoUrl": "/videos/04.mp4",
+      "desc": "跟寻 AI 数字人探寻一段藏在大别山茶山间的红色往事。"
+    },
+    {
+      "id": "r5",
+      "title": "老区来信：珍藏岁月里的大别山记忆",
+      "category": "dabie",
+      "version": "ai",
+      "series": "大别山往事",
+      "videoUrl": "/videos/1.mp4",
+      "desc": "解读革命前辈致新县政府书信，回望战火摧残下文物流失的往事，感悟先辈守护革命历史的赤诚情怀。"
+    },
+    {
+      "id": "r6",
+      "title": "革命家书：破除旧观念 树立劳动初心",
+      "category": "dabie",
+      "version": "ai",
+      "series": "大别山往事",
+      "videoUrl": "/videos/2.mp4",
+      "desc": "解读红色家书，批判轻视劳动、追求个人前途的封建思想，倡导平等劳动、艰苦奋斗的价值理念。"
+    },
+    {
+      "id": "r7",
+      "title": "森林中的红军医院：硝烟里的战地温情",
+      "category": "dabie",
+      "version": "ai",
+      "series": "大别山往事",
+      "videoUrl": "/videos/3.mp4",
+      "desc": "回忆文章，再现鄂豫皖苏区红军战士强忍伤痛、战地战友相互扶持的艰苦革命岁月。"
+    },
+    {
+      "id": "r8",
+      "title": "大别山往事:回忆雪山草地行军记，翻越夹金山的长征壮歌",
+      "category": "dabie",
+      "version": "ai",
+      "series": "大别山往事",
+      "videoUrl": "/videos/4.mp4",
+      "desc": "讲述长征亲历回忆，再现红军身着单衣勇闯夹金山，克服严寒险阻、艰难翻越雪山的不朽征程。"
+    },
+    {
+      "id": "r9",
+      "title": "回顾长征：漫漫征途铸就不朽丰碑",
+      "category": "dabie",
+      "version": "ai",
+      "series": "大别山往事",
+      "videoUrl": "/videos/5.mp4",
+      "desc": "梳理长征历史背景，讲述二万五千里伟大征程，感悟红军坚韧不屈的革命精神。"
+    },
+    {
+      "id": "r10",
+      "title": "\"列宁号\"：河滩擒敌机的苏区传奇",
+      "category": "dabie",
+      "version": "ai",
+      "series": "大别山往事",
+      "videoUrl": "/videos/6.mp4",
+      "desc": "讲述黄锦思笔下的红色往事，再现鄂豫皖苏区赤卫队与群众俘获敌机，诞生红军首架飞机“列宁号”的历史故事。"
+    },
+    {
+      "id": "r11",
+      "title": "茶文化：一部流淌在淮河之畔的绿色史诗",
+      "category": "teaculture",
+      "version": "real",
+      "videoUrl": "https://v.douyin.com/3DP2cepSv8M/",
+      "desc": "讲述一场跨越千年的山水对话与匠心修行。"
+    },
+    {
+      "id": "r13",
+      "title": "冉庄地道战：户户相连 村村相通",
+      "category": "ranzhuang",
+      "version": "real",
+      "series": "冉庄地道战",
+      "videoUrl": "/videos/ranzhuang-01.mp4",
+      "desc": "真人实拍探访冉庄地道战遗址，再现军民同心筑起地下长城。"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "s1",
+      "type": "essay",
+      "author": "小明",
+      "school": "湖北红安某小学",
+      "region": "湖北·红安",
+      "title": "我心中的长征",
+      "content": "长征是一首永不褪色的歌。红军叔叔翻雪山、过草地，用双脚走出了新中国。我要把这种不怕困难的精神用到学习中。",
+      "fileUrl": null,
+      "status": "approved",
+      "createdAt": "2026-07-28",
+      "likes": 14,
+      "comments": []
+    },
+    {
+      "id": "s2",
+      "type": "essay",
+      "author": "小宇",
+      "school": "湖北红安某小学",
+      "region": "湖北·红安",
+      "title": "黄麻起义纪念园研学记",
+      "content": "这次研学我去了黄麻起义纪念园，才知道家乡竟有这么多英雄故事，红军叔叔真了不起！",
+      "fileUrl": null,
+      "status": "approved",
+      "createdAt": "2026-07-20",
+      "likes": 8,
+      "comments": [
+        {
+          "id": "c1",
+          "author": "辅导员老师",
+          "content": "写得真好，红安的红色故事值得我们永远铭记。",
+          "createdAt": "2026-07-21",
+          "featured": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "essay",
+      "author": "妞妞",
+      "school": "河南新县某小学",
+      "region": "河南·新县",
+      "title": "大别山下的感悟",
+      "content": "大别山很高，但红军叔叔爬得更高。我要把这种精神用到每天的学习里。",
+      "fileUrl": null,
+      "status": "approved",
+      "createdAt": "2026-07-22",
+      "likes": 6,
+      "comments": []
+    },
+    {
+      "id": "s4",
+      "type": "essay",
+      "author": "小皖",
+      "school": "安徽金寨某小学",
+      "region": "安徽·金寨",
+      "title": "将军县里长大",
+      "content": "金寨是将军县，听了讲解我特别自豪，长大也要建设家乡。",
+      "fileUrl": null,
+      "status": "approved",
+      "createdAt": "2026-07-25",
+      "likes": 8,
+      "comments": []
+    }
+  ],
+  "downloads": [
+    {
+      "id": "d1",
+      "name": "长征党史闯关小程序（Windows版）",
+      "desc": "C++ 编写的长征党史闯关小程序可执行程序，双击即玩。",
+      "fileUrl": "/downloads/cpp-longmarch-win.zip",
+      "size": "48 KB"
+    },
+    {
+      "id": "d2",
+      "name": "配套党史题库",
+      "desc": "覆盖长征、大别山等主题的党史闯关题库（含答案）。",
+      "fileUrl": "/downloads/longmarch-question-bank.docx",
+      "size": "17 KB"
+    },
+    {
+      "id": "d3",
+      "name": "课堂使用教程",
+      "desc": "面向小学教师的课堂使用说明与教学建议。",
+      "fileUrl": "/downloads/cpp-classroom-guide.pdf",
+      "size": "57 KB"
+    }
+  ]
+}

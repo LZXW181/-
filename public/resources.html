@@ -18,6 +18,7 @@
       <nav class="nav">
         <a href="/index.html">首页</a>
         <a href="/resources.html" class="active">资源库</a>
+        <a href="/feiyi.html">非遗实践</a>
         <a href="/submit.html">作品征集</a>
         <a href="/exchange.html">作品联展</a>
         <a href="/cpp.html">C++资源包</a>
@@ -46,6 +47,7 @@
         <button data-cat="changzheng">重走长征路</button>
         <button data-cat="dabie">大别山往事</button>
         <button data-cat="teaculture">茶文化</button>
+        <button data-cat="ranzhuang">冉庄地道战</button>
       </div>
       <div class="filters" id="verFilters">
         <button data-ver="" class="active">全部版本</button>
@@ -62,6 +64,7 @@
         <button data-gcat="changzheng">重走长征路</button>
         <button data-gcat="dabie">大别山往事</button>
         <button data-gcat="teaculture">茶文化</button>
+        <button data-gcat="ranzhuang">冉庄地道战</button>
       </div>
       <div class="gallery-grid" id="galleryList"><div class="empty">加载中…</div></div>
     </div>
@@ -104,6 +107,7 @@
       <div>
         <h4>平台模块</h4>
         <a href="/resources.html">红色教学资源库</a>
+        <a href="/feiyi.html">非遗实践专题</a>
         <a href="/submit.html">线上作品征集</a>
         <a href="/exchange.html">全国作品联展</a>
         <a href="/cpp.html">C++ 闯关资源包</a>
@@ -124,7 +128,7 @@
   </footer>
 
   <script>
-    const CAT = { changzheng: '重走长征路', dabie: '大别山往事', teaculture: '茶文化' };
+    const CAT = { changzheng: '重走长征路', dabie: '大别山往事', teaculture: '茶文化', ranzhuang: '冉庄地道战' };
     const VER = { ai: 'AI 数字人', real: '真人实拍' };
     const GALLERY = [
       // 重走长征路（6 张）
@@ -145,7 +149,11 @@
       { cat: 'teaculture', src: '/gallery/te1.jpg' },
       { cat: 'teaculture', src: '/gallery/te2.jpg' },
       { cat: 'teaculture', src: '/gallery/te3.jpg' },
-      { cat: 'teaculture', src: '/gallery/te4.jpg' }
+      { cat: 'teaculture', src: '/gallery/te4.jpg' },
+      // 冉庄地道战（占位）
+      { cat: 'ranzhuang', src: '/gallery/rz1.png' },
+      { cat: 'ranzhuang', src: '/gallery/rz2.png' },
+      { cat: 'ranzhuang', src: '/gallery/rz3.png' }
     ];
 
     let all = [];

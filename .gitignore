@@ -1,29 +1,26 @@
-# Dependencies (reinstall via `npm install`)
+# ===== 依赖（绝不入库）=====
 node_modules/
 
-# Runtime data (local lowdb database + user uploads) — not source
-data/
-
-# Media files (served from server locally, kept out of git)
+# ===== 制作副产品 / 大文件（非运行必需）=====
+# 原始素材备份（约 343MB，处理前原片）
+complement-material/
+# 汇报录屏
+8+6/
+# 视频上传临时分卷（合并到服务器后即无用）
+red-platform-videos-upload/
+red-platform-videos-upload-v2/
+# 正式视频资源（体积大，已在部署服务器提供，不进 git 以保持仓库轻量）
 videos/
 
-# Large archives / installers
-*.zip
-*.msi
+# ===== 运行时产生的目录 =====
+data/uploads/
 
-# Logs
-logs/
-
-# OS / editor junk
+# ===== 系统 / 临时文件 =====
 .DS_Store
 Thumbs.db
 *.log
+npm-debug.log*
 
-# Redundant duplicates (canonical copies already live in downloads/)
-/cpp-classroom-guide.pdf
-/longmarch-question-bank.docx
-
-# 本地预览截图 / 临时调试产物（不入库）
-preview-*.png
-preview-*.html
-scripts/
+# ===== 屏幕录制产物（已删除，防止误加）=====
+屏幕录制*.html
+屏幕录制*.pdf

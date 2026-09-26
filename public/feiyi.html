@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>非遗实践专题 · 红色教育数字平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="announce">非遗实践专题上线 · <b>吴桥杂技 · 泥咕咕 两项非遗数字传播</b></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand"><span class="star">★</span> 红色教育数字平台</div>
+      <nav class="nav">
+        <a href="/index.html">首页</a>
+        <a href="/resources.html">资源库</a>
+        <a href="/feiyi.html" class="active">非遗实践</a>
+        <a href="/submit.html">作品征集</a>
+        <a href="/exchange.html">作品联展</a>
+        <a href="/cpp.html">C++资源包</a>
+        <a href="/admin.html">审核后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="section-title">非遗实践专题</div>
+    <div class="notice">
+      燕脉承辉实践团、遗脉乡承实践小分队两支三下乡小分队，分别聚焦 <b>吴桥杂技</b> 与 <b>泥咕咕</b> 两项非物质文化遗产，
+      以数字创作、短视频、图文纪实等方式活化传播乡土红色与非遗文脉。<b>点击下方任一队伍卡片</b>，即可展开该队伍专属的视频区与图库区。
+    </div>
+
+    <!-- 队伍一：燕脉承辉实践团 -->
+    <div class="team-block" id="block-yanmai">
+      <div class="team-block-head" onclick="toggleTeam('yanmai')">
+        <span class="badge gold">燕脉承辉实践团</span>
+        <span class="badge">非遗方向 · 吴桥杂技</span>
+        <span class="team-toggle">展开 ▾</span>
+      </div>
+      <div class="team-body" id="body-yanmai" style="display:none;">
+        <p class="team-intro-desc">聚焦吴桥杂技非物质文化遗产保护与传播，结合人工智能专业优势，通过实地调研、问卷调查、数字创作、红色文化宣讲等形式，探寻数字技术助力传统文化发展的新方式。</p>
+        <div class="tabs team-tabs">
+          <button data-ttop="video" class="active" onclick="switchTeamTop('yanmai','video',this)">视频</button>
+          <button data-ttop="gallery" onclick="switchTeamTop('yanmai','gallery',this)">图库</button>
+        </div>
+        <div class="video-area" id="v-yanmai"></div>
+        <div class="gallery-area" id="g-yanmai" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- 队伍二：遗脉乡承实践小分队 -->
+    <div class="team-block" id="block-yimai">
+      <div class="team-block-head" onclick="toggleTeam('yimai')">
+        <span class="badge gold">遗脉乡承实践小分队</span>
+        <span class="badge">非遗方向 · 泥咕咕</span>
+        <span class="team-toggle">展开 ▾</span>
+      </div>
+      <div class="team-body" id="body-yimai" style="display:none;">
+        <p class="team-intro-desc">深耕乡土红色与非遗文化资源，系统整合本次实践采集的口述史料、实景素材与红色故事，依托新媒体短视频、图文纪实、文化宣讲等多元传播形式，活化讲好浚县裴庄红色故事，深挖本土非遗文脉内涵。</p>
+        <div class="tabs team-tabs">
+          <button data-ttop="video" class="active" onclick="switchTeamTop('yimai','video',this)">视频</button>
+          <button data-ttop="gallery" onclick="switchTeamTop('yimai','gallery',this)">图库</button>
+        </div>
+        <div class="video-area" id="v-yimai"></div>
+        <div class="gallery-area" id="g-yimai" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="videoModal">
+    <div class="modal video-modal">
+      <h3 id="videoTitle" style="margin:0 0 12px;color:var(--red-ink);"></h3>
+      <div id="videoBox" class="video-box"></div>
+      <div><button class="btn ghost close" onclick="closeVideo()">关闭</button></div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="imgModal">
+    <div class="modal img-modal">
+      <img id="imgBig" src="" alt="图片预览" />
+      <div class="img-actions">
+        <a id="imgDownload" class="btn sm" download>下载原图</a>
+        <button class="btn ghost close" onclick="closeImg()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="star">★</span> 红色教育数字平台</div>
+        <p class="footer-note">基于暑期三下乡社会实践成果搭建，致力于让红色教育长效化、趣味化、互通化。</p>
+      </div>
+      <div>
+        <h4>平台模块</h4>
+        <a href="/resources.html">红色教学资源库</a>
+        <a href="/feiyi.html">非遗实践专题</a>
+        <a href="/submit.html">线上作品征集</a>
+        <a href="/exchange.html">全国作品联展</a>
+        <a href="/cpp.html">C++ 闯关资源包</a>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <a href="/submit.html">我要投稿</a>
+        <a href="/exchange.html">看作品联展</a>
+        <a href="/cpp.html">下载教具</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="/index.html">平台简介</a>
+        <a href="/admin.html">审核后台</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 暑期三下乡社会实践团队 · 红色教育数字平台</div>
+  </footer>
+
+  <script>
+    const FEIYI_VIDEOS = [
+      { id: 'f1', team: 'yanmai', title: '吴桥杂技', series: '燕脉承辉 · 吴桥杂技', videoUrl: '/videos/feiyi-yanmai-01.mp4', desc: '向你呈现吴桥杂技的惊险与美感' },
+      { id: 'f2', team: 'yanmai', title: '吴桥杂技的古往今来', series: '燕脉承辉 · 吴桥杂技', videoUrl: '/videos/feiyi-yanmai-02.mp4', desc: 'AI帮你看懂吴桥杂技的形成与发展' },
+      { id: 'f3', team: 'yimai', title: '泥咕咕 · 短视频纪实', series: '遗脉乡承 · 泥咕咕', videoUrl: 'https://weixin.qq.com/sph/Af18ZmfbKq', desc: '浚县裴庄泥咕咕制作技艺新媒体短视频纪实。' }
+    ];
+    const FEIYI_GALLERY = {
+      yanmai: [ { src: '/gallery/feiyi1.jpg' }, { src: '/gallery/feiyi2.jpg' }, { src: '/gallery/feiyi3.jpg' }, { src: '/gallery/feiyi4.jpg' } ],
+      yimai:  [ { src: '/gallery/feiyi5.jpg' }, { src: '/gallery/feiyi6.jpg' }, { src: '/gallery/feiyi7.jpg' }, { src: '/gallery/feiyi8.jpg' } ]
+    };
+    const TEAM_OPEN = { yanmai: false, yimai: false };
+    const TEAM_TOP  = { yanmai: 'video', yimai: 'video' };
+
+    function renderTeamVideo(team) {
+      const box = document.getElementById('v-' + team);
+      const list = FEIYI_VIDEOS.filter(r => r.team === team);
+      if (!list.length) { box.innerHTML = '<div class="empty">该队伍暂无视频</div>'; return; }
+      box.innerHTML = '<div class="grid cols-3">' + list.map(r => `
+        <div class="card">
+          <div class="cover feiyi">${r.series}</div>
+          <h3 style="font-size:16px;margin:12px 0 4px;color:var(--red-ink);">${r.title}</h3>
+          <p style="font-size:13px;color:var(--gray-500);margin:8px 0;">${r.desc}</p>
+          <button class="btn sm" onclick="play('${r.id}')">查看 / 播放</button>
+        </div>`).join('') + '</div>';
+    }
+
+    function renderTeamGallery(team) {
+      const box = document.getElementById('g-' + team);
+      const list = FEIYI_GALLERY[team] || [];
+      if (!list.length) { box.innerHTML = '<div class="empty">该队伍暂无图片</div>'; return; }
+      box.innerHTML = '<div class="gallery-grid">' + list.map(g => `
+        <div class="g-card">
+          <div class="g-thumb" onclick="openImg('${g.src}')">
+            <img src="${g.src}" alt="非遗图片" loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="g-ph">图片待上传<small>请放置于服务器 /gallery/ 目录</small></div>
+            <a class="g-dl" href="${g.src}" download onclick="event.stopPropagation()">⬇ 下载</a>
+          </div>
+        </div>`).join('') + '</div>';
+    }
+
+    function toggleTeam(team) {
+      TEAM_OPEN[team] = !TEAM_OPEN[team];
+      const body = document.getElementById('body-' + team);
+      body.style.display = TEAM_OPEN[team] ? '' : 'none';
+      document.getElementById('block-' + team).classList.toggle('open', TEAM_OPEN[team]);
+      const toggle = document.querySelector('#block-' + team + ' .team-toggle');
+      toggle.textContent = TEAM_OPEN[team] ? '收起 ▴' : '展开 ▾';
+      if (TEAM_OPEN[team]) {
+        const va = document.getElementById('v-' + team), ga = document.getElementById('g-' + team);
+        va.style.display = TEAM_TOP[team] === 'video' ? '' : 'none';
+        ga.style.display = TEAM_TOP[team] === 'video' ? 'none' : '';
+        if (TEAM_TOP[team] === 'video') renderTeamVideo(team); else renderTeamGallery(team);
+      }
+    }
+
+    function switchTeamTop(team, top, btn) {
+      TEAM_TOP[team] = top;
+      document.querySelectorAll('#body-' + team + ' .team-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const va = document.getElementById('v-' + team), ga = document.getElementById('g-' + team);
+      if (top === 'video') { va.style.display = ''; ga.style.display = 'none'; renderTeamVideo(team); }
+      else { va.style.display = 'none'; ga.style.display = ''; renderTeamGallery(team); }
+    }
+
+    function play(id) {
+      const r = FEIYI_VIDEOS.find(x => x.id === id);
+      if (!r || !r.videoUrl || r.videoUrl === '#') {
+        alert('该视频暂未上线，敬请期待（当前为占位封面）。');
+        return;
+      }
+      const box = document.getElementById('videoBox');
+      const isFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(r.videoUrl);
+      if (isFile) {
+        box.innerHTML = '<video src="' + r.videoUrl + '" controls autoplay style="width:100%;max-height:62vh;border-radius:8px;background:#000;"></video>';
+      } else {
+        const safe = String(r.videoUrl).replace(/"/g, '%22');
+        box.innerHTML = '<div class="ext-play">' +
+          '<p style="margin:0 0 14px;color:#444;font-size:14px;line-height:1.6;">该视频来自外部平台，点击下方按钮前往观看。</p>' +
+          '<a class="btn" href="' + safe + '" target="_blank" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:10px 22px;border-radius:8px;font-weight:600;">▶ 前往平台观看</a>' +
+          '</div>';
+      }
+      document.getElementById('videoTitle').textContent = r.title;
+      document.getElementById('videoModal').classList.add('show');
+    }
+    function closeVideo() {
+      document.getElementById('videoBox').innerHTML = '';
+      document.getElementById('videoModal').classList.remove('show');
+    }
+
+    function openImg(src) {
+      document.getElementById('imgBig').src = src;
+      document.getElementById('imgDownload').href = src;
+      document.getElementById('imgModal').classList.add('show');
+    }
+    function closeImg() {
+      document.getElementById('imgModal').classList.remove('show');
+      document.getElementById('imgBig').src = '';
+    }
+    document.getElementById('imgModal').addEventListener('click', e => {
+      if (e.target.id === 'imgModal') closeImg();
+    });
+
+    // 默认展开第一支队伍，便于预览
+    toggleTeam('yanmai');
+  </script>
+  <script src="/js/reveal.js"></script>
+  <script src="/js/journey.js"></script>
+</body>
+</html>
